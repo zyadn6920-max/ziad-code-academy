@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تعلم البرمجة بسهولة مع مصري | Masry Code Academy</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal & Fira Code & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#040814',
+              900: '#070d1f',
+              800: '#0e1733',
+              700: '#16234d',
+            },
+            gold: {
+              400: '#fde047',
+              500: '#facc15',
+              600: '#eab308',
+            },
+            electric: {
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #070d1f;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040814;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a8a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #facc15;
+    }
+
+    /* Glowing & Stadium Effects */
+    .stadium-bg {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(250, 204, 21, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.2) 0%, transparent 50%),
+        linear-gradient(180deg, #040814 0%, #070d1f 50%, #0b132b 100%);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 25px rgba(250, 204, 21, 0.35);
+    }
+
+    .blue-glow {
+      box-shadow: 0 0 30px rgba(37, 99, 235, 0.3);
+    }
+
+    .glass-card {
+      background: rgba(14, 23, 51, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .code-editor {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Fira Code', monospace;
+      tab-size: 2;
+    }
+
+    /* Smooth fade transitions */
+    .fade-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Print specific rules for certificate */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printCertificateArea, #printCertificateArea * {
+        visibility: visible;
+      }
+      #printCertificateArea {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        z-index: 99999;
+      }
+    }
+  </style>
+</head>
+<body class="stadium-bg min-h-screen flex flex-col selection:bg-gold-500 selection:text-navy-950">
+
+  <!-- ==================== 1. ACCOUNT ACTIVATION GATE ==================== -->
+  <div id="activationGate" class="fixed inset-0 z-50 flex items-center justify-center p-4 stadium-bg overflow-y-auto">
+    <!-- Decorative Background Code & Lights -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-25">
+      <div class="absolute top-10 left-10 font-mono text-xs sm:text-sm text-electric-400" dir="ltr">
+        function learnWithMasry(student) {<br/>
+        &nbsp;&nbsp;return student.activateAccount();<br/>
+        }
+      </div>
+      <div class="absolute bottom-12 right-12 font-mono text-xs sm:text-sm text-gold-400" dir="ltr">
+        &lt;Platform title="تعلم البرمجة بسهولة مع مصري" /&gt;
+      </div>
+      <div class="w-96 h-96 bg-electric-600/30 rounded-full blur-3xl absolute -top-20 -right-20"></div>
+      <div class="w-96 h-96 bg-gold-500/20 rounded-full blur-3xl absolute -bottom-20 -left-20"></div>
+    </div>
+
+    <div class="relative w-full max-w-lg glass-card rounded-3xl p-6 sm:p-10 shadow-2xl border border-electric-500/30 fade-in">
+      <!-- Crown & Brand Badge -->
+      <div class="flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 shadow-lg gold-glow mb-4 animate-float">
+          <i data-lucide="crown" class="w-9 h-9 stroke-[2.5]"></i>
+        </div>
+
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-electric-600/30 text-electric-300 border border-electric-500/40 mb-3">
+          <i data-lucide="shield-check" class="w-4 h-4 text-gold-400"></i>
+          بوابة تفعيل العضوية والشهادات المعتمدة
+        </span>
+
+        <h1 class="text-2xl sm:text-3xl font-black text-white leading-tight mb-2">
+          تعلم البرمجة بسهولة <span class="text-gold-400">مع مصري</span>
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+          أهلاً بك في أقوى منصة عربية لتعلم برمجة المواقع، تطبيقات الموبايل، والألعاب من الصفر للاحتراف. سجّل اسمك الكامل الآن لفتح جميع المراحل الـ 3 والشهادات!
+        </p>
+      </div>
+
+      <!-- Activation Form -->
+      <form id="activationForm" class="space-y-4">
+        <div>
+          <label for="studentNameInput" class="block text-sm font-bold text-slate-200 mb-2">
+            اكتب اسمك الكامل (سيُطبع على شهادات التخرج):
+          </label>
+          <div class="relative">
+            <input
+              type="text"
+              id="studentNameInput"
+              required
+              minlength="2"
+              maxlength="40"
+              placeholder="مثال: أحمد محمود / زياد..."
+              class="w-full px-4 py-3.5 pr-11 rounded-2xl bg-navy-950/90 border-2 border-electric-500/40 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-all text-base font-semibold"
+            />
+            <i data-lucide="user" class="w-5 h-5 text-gold-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+          </div>
+          <p id="nameErrorMsg" class="hidden text-rose-400 text-xs mt-1.5 font-semibold">
+            من فضلك اكتب اسمك أولاً (حرفين على الأقل) لتفعيل الحساب.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          id="activateBtn"
+          class="relative w-full py-3.5 px-6 rounded-2xl bg-gradient-to-l from-gold-400 via-gold-500 to-amber-500 hover:from-gold-300 hover:to-gold-500 text-navy-950 font-black text-lg shadow-lg gold-glow transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <i data-lucide="zap" class="w-5 h-5 fill-navy-950"></i>
+          <span>تفعيل الحساب</span>
+        </button>
+      </form>
+
+      <!-- Confirmation Message Box (Hidden initially) -->
+      <div id="activationSuccessBox" class="hidden mt-5 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/50 text-center fade-in">
+        <div class="flex items-center justify-center gap-2 text-emerald-300 font-extrabold text-base sm:text-lg mb-1">
+          <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-400"></i>
+          <span id="activationSuccessText">تم تفعيل الحساب بنجاح!</span>
+        </div>
+        <p class="text-xs sm:text-sm text-emerald-100/90">
+          جاري فتح لوحة المراحل التعليمية والشهادات لك...
+        </p>
+      </div>
+
+      <!-- Features Preview Pills -->
+      <div class="mt-6 pt-5 border-t border-slate-700/60 grid grid-cols-3 gap-2 text-center text-xs text-slate-300 font-semibold">
+        <div class="bg-navy-950/60 p-2.5 rounded-xl border border-slate-800">
+          <span class="block text-gold-400 font-black text-base">3 مراحل</span>
+          مسارات متدرجة
+        </div>
+        <div class="bg-navy-950/60 p-2.5 rounded-xl border border-slate-800">
+          <span class="block text-electric-400 font-black text-base">11 كورس</span>
+          تطبيق عملي حي
+        </div>
+        <div class="bg-navy-950/60 p-2.5 rounded-xl border border-slate-800">
+          <span class="block text-emerald-400 font-black text-base">3 شهادات</span>
+          تحميل PNG مباشر
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN APPLICATION CONTAINER ==================== -->
+  <div id="mainApp" class="hidden flex-1 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-navy-950/85 backdrop-blur-lg border-b border-electric-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+        <!-- Brand Logo -->
+        <button onclick="showHomeView()" class="flex items-center gap-3 text-right group cursor-pointer">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black shadow-md group-hover:scale-105 transition-transform">
+            <i data-lucide="code-2" class="w-6 h-6 stroke-[2.5]"></i>
+          </div>
+          <div>
+            <div class="text-sm sm:text-lg font-black text-white leading-none">
+              تعلم البرمجة <span class="text-gold-400">مع مصري</span>
+            </div>
+            <span class="text-[11px] text-electric-300 font-semibold hidden sm:inline-block">
+              Masry Code Academy — 3 مراحل تعليمية معتمدة
+            </span>
+          </div>
+        </button>
+
+        <!-- Progress & Quick Certificate Access -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <a href="#stagesSection" onclick="showHomeView()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 text-xs font-extrabold transition-colors">
+            <i data-lucide="award" class="w-4 h-4 text-gold-400"></i>
+            <span>الشهادات والألقاب</span>
+          </a>
+
+          <div class="hidden md:flex flex-col items-end">
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-300 mb-1">
+              <span>تقدمك العام:</span>
+              <span id="headerProgressText" class="text-gold-400 font-black">0 / 11 مكتمل</span>
+            </div>
+            <div class="w-36 h-2 bg-navy-800 rounded-full overflow-hidden border border-slate-700">
+              <div id="headerProgressBar" class="h-full bg-gradient-to-l from-gold-400 to-electric-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Active User Badge & Switch User -->
+          <div class="flex items-center gap-2 bg-navy-800/90 border border-electric-500/30 rounded-2xl px-3 py-1.5">
+            <div class="w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-400">
+              <i data-lucide="user-check" class="w-4 h-4"></i>
+            </div>
+            <div class="text-right">
+              <div id="headerUserName" class="text-xs sm:text-sm font-extrabold text-white leading-tight">بطل البرمجة</div>
+              <div id="headerCurrentTitle" class="text-[10px] text-gold-400 font-bold flex items-center gap-1">
+                طالب بالأكاديمية
+              </div>
+            </div>
+            <button
+              onclick="logoutUser()"
+              title="تغيير الاسم / تسجيل الخروج"
+              class="mr-1 p-1.5 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-navy-950/70 transition-colors cursor-pointer"
+            >
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== HOME / DASHBOARD VIEW ==================== -->
+    <main id="homeView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12 fade-in">
+
+      <!-- HERO SECTION (Stadium / Developer Aesthetic) -->
+      <section class="relative rounded-3xl overflow-hidden border border-electric-500/30 shadow-2xl blue-glow">
+        <div class="absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-900 to-blue-950"></div>
+        <div class="absolute -top-24 left-1/4 w-96 h-96 bg-electric-500/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-gold-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#60a5fa 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-10 lg:p-12">
+          <!-- Right Side -->
+          <div class="lg:col-span-7 space-y-5 text-right">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs sm:text-sm font-bold">
+              <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+              <span id="welcomeHeroBanner">أهلاً بك يا بطل! تم تفعيل حسابك بالكامل</span>
+            </div>
+
+            <div class="space-y-2">
+              <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                تعلم البرمجة
+                <span class="block mt-1 px-4 py-1 rounded-2xl bg-gradient-to-l from-gold-400 via-gold-500 to-amber-500 text-navy-950 w-fit shadow-lg">
+                  بسهولة مع مصري
+                </span>
+              </h1>
+            </div>
+
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed font-medium">
+              منهج عملي مقسّم إلى <strong class="text-gold-400">3 مراحل تعليمية متدرجة</strong> تضم 11 كورساً احترافياً. عند إتمام كل مرحلة تحصل فوراً على <strong class="text-white">لقب رسمي وشهادة معتمدة</strong> قابلة للتحميل كصورة PNG!
+            </p>
+
+            <!-- 3 Stages Mini Pills -->
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-950/80 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-bold">
+                <i data-lucide="globe" class="w-4 h-4 text-gold-400"></i>
+                المرحلة 1: مطور مواقع ويب محترف
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-950/80 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-bold">
+                <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
+                المرحلة 2: مطور تطبيقات موبايل معتمد
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-950/80 border border-purple-500/40 text-purple-300 text-xs sm:text-sm font-bold">
+                <i data-lucide="gamepad-2" class="w-4 h-4 text-purple-400"></i>
+                المرحلة 3: مطور ألعاب ومبرمج شامل
+              </span>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <a href="#stagesSection" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-l from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-navy-950 font-black text-base sm:text-lg shadow-lg gold-glow transition-all transform hover:-translate-y-0.5">
+                <span>استكشف المراحل والشهادات</span>
+                <i data-lucide="arrow-down-left" class="w-5 h-5 stroke-[2.5]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Left Side: Developer Graphic -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-md rounded-3xl bg-gradient-to-b from-navy-800/90 to-navy-950 border-2 border-gold-500/40 p-5 shadow-2xl">
+              <div class="absolute -top-5 -right-4 w-12 h-12 rounded-2xl bg-gold-500 text-navy-950 flex items-center justify-center shadow-lg rotate-12">
+                <i data-lucide="crown" class="w-7 h-7 stroke-[2.5]"></i>
+              </div>
+
+              <svg viewBox="0 0 420 340" class="w-full h-auto rounded-2xl overflow-hidden" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="arenaSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#050b1f"/>
+                    <stop offset="60%" stop-color="#0f2557"/>
+                    <stop offset="100%" stop-color="#061229"/>
+                  </linearGradient>
+                  <radialGradient id="spotLight" cx="50%" cy="25%" r="60%">
+                    <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#050b1f" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="jacketGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1e293b"/>
+                    <stop offset="50%" stop-color="#0f172a"/>
+                    <stop offset="100%" stop-color="#1e3a8a"/>
+                  </linearGradient>
+                  <filter id="eyeBlurFilter" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="5.5" />
+                  </filter>
+                </defs>
+
+                <rect width="420" height="340" fill="url(#arenaSky)"/>
+                <rect width="420" height="340" fill="url(#spotLight)"/>
+
+                <g opacity="0.85">
+                  <rect x="24" y="32" width="56" height="22" rx="6" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+                  <circle cx="36" cy="43" r="4" fill="#fef08a"/>
+                  <circle cx="52" cy="43" r="4" fill="#fef08a"/>
+                  <circle cx="68" cy="43" r="4" fill="#fef08a"/>
+
+                  <rect x="340" y="32" width="56" height="22" rx="6" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+                  <circle cx="352" cy="43" r="4" fill="#fef08a"/>
+                  <circle cx="368" cy="43" r="4" fill="#fef08a"/>
+                  <circle cx="384" cy="43" r="4" fill="#fef08a"/>
+                </g>
+
+                <text x="28" y="88" fill="#93c5fd" font-family="monospace" font-size="11" opacity="0.75">&lt;MasryAcademy /&gt;</text>
+                <text x="275" y="88" fill="#fde047" font-family="monospace" font-size="11" opacity="0.85">cert.unlock();</text>
+
+                <ellipse cx="210" cy="325" rx="220" ry="42" fill="#064e3b" opacity="0.6"/>
+                <line x1="20" y1="312" x2="400" y2="312" stroke="#34d399" stroke-width="1.5" opacity="0.4"/>
+
+                <g transform="translate(115, 52)">
+                  <path d="M25,185 C25,148 52,135 95,135 C138,135 165,148 165,185 L175,260 L15,260 Z" fill="url(#jacketGrad)" stroke="#3b82f6" stroke-width="2"/>
+                  <path d="M35,152 L22,255" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M155,152 L168,255" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M72,135 L95,165 L118,135" fill="#090d16" stroke="#60a5fa" stroke-width="2"/>
+                  <line x1="95" y1="165" x2="95" y2="258" stroke="#facc15" stroke-width="2.5"/>
+
+                  <g transform="translate(118, 168)">
+                    <path d="M0,0 L24,0 L24,20 C24,30 12,36 12,36 C12,36 0,30 0,20 Z" fill="#0f172a" stroke="#facc15" stroke-width="2"/>
+                    <text x="12" y="21" text-anchor="middle" fill="#60a5fa" font-family="monospace" font-weight="bold" font-size="11">&lt;/&gt;</text>
+                  </g>
+
+                  <rect x="81" y="112" width="28" height="28" rx="10" fill="#d99b78"/>
+                  <rect x="63" y="45" width="64" height="76" rx="30" fill="#e5a987"/>
+
+                  <g fill="#1c1917">
+                    <circle cx="66" cy="48" r="14"/>
+                    <circle cx="82" cy="38" r="16"/>
+                    <circle cx="102" cy="37" r="16"/>
+                    <circle cx="120" cy="46" r="14"/>
+                    <circle cx="93" cy="46" r="17"/>
+                    <circle cx="72" cy="57" r="11"/>
+                    <circle cx="116" cy="56" r="11"/>
+                  </g>
+
+                  <g>
+                    <rect x="61" y="68" width="68" height="18" rx="9" fill="#475569" opacity="0.88" filter="url(#eyeBlurFilter)"/>
+                    <rect x="60" y="69" width="70" height="15" rx="7.5" fill="rgba(15, 23, 42, 0.55)" stroke="#facc15" stroke-width="1" stroke-dasharray="4 3"/>
+                  </g>
+
+                  <path d="M85,103 Q95,109 105,103" fill="none" stroke="#9a5b40" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+
+                <g transform="translate(245, 222)">
+                  <rect x="10" y="0" width="110" height="68" rx="8" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/>
+                  <rect x="16" y="6" width="98" height="56" rx="4" fill="#1d4ed8"/>
+                  <text x="65" y="41" text-anchor="middle" fill="#ffffff" font-family="monospace" font-weight="bold" font-size="22">&lt;/&gt;</text>
+                  <path d="M0,68 L130,68 L122,78 L8,78 Z" fill="#94a3b8"/>
+                </g>
+
+                <text x="24" y="292" fill="#facc15" font-family="Cairo, sans-serif" font-weight="900" font-size="16">Ziad Masry</text>
+                <text x="24" y="308" fill="#93c5fd" font-family="Cairo, sans-serif" font-weight="700" font-size="11">مستقبلك البرمجي يبدأ من هنا...</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3 EDUCATIONAL STAGES & CERTIFICATES SECTION ==================== -->
+      <section id="stagesSection" class="space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-gold-400 font-extrabold text-sm tracking-wide">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              خريطة التدرج الأكاديمي والشهادات المعتمدة
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">
+              المراحل التعليمية الـ 3 <span class="text-electric-400">وألقاب التخرج</span>
+            </h2>
+          </div>
+
+          <!-- Mobile Overall Progress -->
+          <div class="md:hidden glass-card p-4 rounded-2xl">
+            <div class="flex items-center justify-between text-xs font-bold mb-2">
+              <span class="text-slate-300">نسبة إنجازك الكلية:</span>
+              <span id="mobileProgressText" class="text-gold-400 font-black">0 / 11 كورس</span>
+            </div>
+            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+              <div id="mobileProgressBar" class="h-full bg-gradient-to-l from-gold-400 to-electric-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Cards & Their Respective Courses Rendered Dynamically -->
+        <div id="stagesContainer" class="space-y-10">
+          <!-- Rendered by renderStagesAndCourses() -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== DETAILED COURSE LESSON VIEW ==================== -->
+    <section id="courseDetailView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 fade-in">
+      <!-- Top Breadcrumb & Back Button -->
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-navy-900/90 border border-electric-500/25 p-4 rounded-2xl">
+        <button onclick="showHomeView()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-bold text-sm border border-slate-700 transition-colors cursor-pointer">
+          <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+          <span>العودة للمراحل والكورسات</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="lessonStageBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-gold-500/15 text-gold-300 border border-gold-500/40">
+            المرحلة الأولى
+          </span>
+          <span id="lessonCategoryBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-electric-500/20 text-electric-300 border border-electric-500/40">
+            تطوير المواقع
+          </span>
+          <span id="lessonStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-800 text-slate-300 border border-slate-700">
+            قيد التعلم
+          </span>
+        </div>
+      </div>
+
+      <!-- Course Header Title -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border-r-4 border-r-gold-400">
+        <div class="flex items-center gap-3 text-gold-400 font-black text-sm mb-2">
+          <span id="lessonNumberTag">الكورس رقم 1 من 11</span>
+          <span>•</span>
+          <span id="lessonDurationTag">المدة: 15 دقيقة تفاعلية</span>
+        </div>
+        <h1 id="lessonTitle" class="text-2xl sm:text-4xl font-black text-white mb-3">
+          عنوان الكورس
+        </h1>
+        <p id="lessonSubtitle" class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          وصف مختصر للكورس
+        </p>
+      </div>
+
+      <!-- PART 1: Structured Written Explanation & Visual Diagram -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Written Steps -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center gap-3 border-b border-slate-700/70 pb-4">
+            <div class="w-10 h-10 rounded-xl bg-electric-600/25 border border-electric-500/40 flex items-center justify-center text-electric-400">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-black text-white">الشرح المنظم والمبسط</h2>
+              <p class="text-xs text-slate-400">اقرأ الخطوات بتركيز قبل تجربة الكود العملي</p>
+            </div>
+          </div>
+
+          <div id="lessonExplanationContainer" class="space-y-4 text-slate-200 leading-relaxed">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Visual Diagram / Illustrated Card -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-700/70 pb-4">
+            <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-400">
+              <i data-lucide="image" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-black text-white">صورة توضيحية للفكرة</h2>
+              <p class="text-xs text-slate-400">رسم تخطيطي يوضح كيف يعمل الكود</p>
+            </div>
+          </div>
+
+          <div id="lessonDiagramContainer" class="rounded-2xl bg-navy-950/90 border border-slate-800 p-4 flex items-center justify-center">
+            <!-- Custom SVG Diagram injected dynamically -->
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gold-500/10 border border-gold-500/30 text-xs sm:text-sm text-gold-200 flex items-start gap-2.5">
+            <i data-lucide="lightbulb" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i>
+            <p id="lessonProTip">نصيحة ذهبية من مصري ستظهر هنا.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 2: Interactive Live Code Editor & Preview (WITH HINT & SHOW SOLUTION BUTTONS) -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 border border-electric-500/40">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-700/70 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+              <i data-lucide="terminal" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black text-white">جرب بنفسك: محرر ومعاينة الكود الحية</h2>
+              <p class="text-xs sm:text-sm text-slate-300">عدّل على الكود أو استخدم أزرار المساعدة (<strong class="text-amber-300">تلميح</strong> / <strong class="text-purple-300">ورّيني الحل</strong>)</p>
+            </div>
+          </div>
+
+          <!-- Editor Toolbar Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Hint Button -->
+            <button onclick="toggleCodeHint()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs sm:text-sm font-extrabold border border-amber-400/50 transition-all cursor-pointer">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-amber-400"></i>
+              <span>تلميح 💡</span>
+            </button>
+
+            <!-- Show Solution Button -->
+            <button onclick="applySolutionCode()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 text-xs sm:text-sm font-extrabold border border-purple-400/50 transition-all cursor-pointer">
+              <i data-lucide="wand-2" class="w-4 h-4 text-purple-300"></i>
+              <span>ورّيني الحل ✨</span>
+            </button>
+
+            <!-- Reset Code Button -->
+            <button onclick="resetLessonCode()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs sm:text-sm font-bold border border-slate-600 transition-colors cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>إعادة الكود الأصلي</span>
+            </button>
+
+            <!-- Run Code Button -->
+            <button onclick="runLiveCode()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-navy-950 text-xs sm:text-sm font-black shadow-lg transition-transform active:scale-95 cursor-pointer">
+              <i data-lucide="play" class="w-4 h-4 fill-navy-950"></i>
+              <span>تشغيل / معاينة الكود</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Modification Challenge Banner -->
+        <div class="p-4 rounded-2xl bg-electric-600/15 border border-electric-500/35 flex items-start gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-electric-500 text-white text-xs font-black shrink-0">تحدي التعديل</span>
+          <p id="lessonChallengeText" class="text-xs sm:text-sm text-electric-100 font-semibold leading-relaxed">
+            جرب تغيير النص أو الألوان في الكود وشاهد النتيجة!
+          </p>
+        </div>
+
+        <!-- Interactive Hint Box (Hidden by default, toggled by Hint button) -->
+        <div id="codeHintBox" class="hidden p-4 rounded-2xl bg-amber-500/15 border border-amber-400/50 flex items-start justify-between gap-3 fade-in">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-amber-500/25 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-black text-amber-300 mb-1">💡 تلميح ذكي من مصري لحل التحدي:</h4>
+              <p id="codeHintText" class="text-xs sm:text-sm text-amber-100 leading-relaxed font-medium"></p>
+            </div>
+          </div>
+          <button onclick="hideCodeHint()" class="p-1.5 rounded-lg text-amber-300 hover:bg-amber-500/20 transition-colors cursor-pointer" title="إغلاق التلميح">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Solution Applied Feedback Banner (Hidden by default) -->
+        <div id="solutionAppliedBox" class="hidden p-4 rounded-2xl bg-purple-500/15 border border-purple-400/50 flex items-center justify-between gap-3 fade-in">
+          <div class="flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-purple-300 shrink-0"></i>
+            <p class="text-xs sm:text-sm text-purple-100 font-bold">
+              ✨ تم تطبيق كود الحل الكامل في المحرر وتشغيله في المعاينة! تأمل التعديلات وجرب تغييرها بنفسك.
+            </p>
+          </div>
+          <button onclick="document.getElementById('solutionAppliedBox').classList.add('hidden')" class="p-1.5 rounded-lg text-purple-300 hover:bg-purple-500/20 transition-colors cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Split Editor & Live Iframe Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Code Input Box -->
+          <div class="flex flex-col rounded-2xl overflow-hidden border border-slate-700 bg-[#050914]">
+            <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-400">index.html / live-code</span>
+              <div class="flex gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              </div>
+            </div>
+            <textarea
+              id="liveCodeTextarea"
+              spellcheck="false"
+              class="code-editor w-full h-80 sm:h-96 p-4 bg-[#050914] text-emerald-300 text-xs sm:text-sm leading-relaxed focus:outline-none resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Live Output Preview -->
+          <div class="flex flex-col rounded-2xl overflow-hidden border border-slate-700 bg-white">
+            <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-slate-700">
+              <span class="text-xs font-bold flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                شاشة المعاينة الحية (Live Preview)
+              </span>
+              <span class="text-[11px] font-mono text-slate-500">Output</span>
+            </div>
+            <iframe
+              id="livePreviewFrame"
+              title="معاينة الكود"
+              sandbox="allow-scripts"
+              class="w-full h-80 sm:h-96 bg-white border-0"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 3: End-of-Course Comprehension Quiz -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-gold-500/40 space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gold-500 text-navy-950 flex items-center justify-center shadow-lg">
+            <i data-lucide="help-circle" class="w-7 h-7 stroke-[2.5]"></i>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold text-gold-400">اختبار قياس الفهم في نهاية الكورس</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white">هل استوعبت درس اليوم؟ اختبر عقلك الآن!</h2>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-navy-950/80 border border-slate-800 space-y-4">
+          <p id="quizQuestionText" class="text-base sm:text-lg font-extrabold text-white leading-relaxed">
+            السؤال سيظهر هنا...
+          </p>
+
+          <div id="quizOptionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Options injected dynamically -->
+          </div>
+
+          <!-- Quiz Feedback Box -->
+          <div id="quizFeedbackBox" class="hidden p-4 rounded-2xl text-sm sm:text-base font-bold leading-relaxed fade-in">
+            <!-- Feedback injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Next / Previous Course Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <button id="prevCourseBtn" onclick="navigateCourse(-1)" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-bold text-sm border border-slate-700 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <span>الكورس السابق</span>
+          </button>
+
+          <button id="nextCourseBtn" onclick="navigateCourse(1)" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-l from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-navy-950 font-black text-sm shadow-lg disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+            <span>الكورس التالي</span>
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-16 border-t border-slate-800/80 bg-navy-950/90 py-8 px-4 text-center">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+        <div class="flex items-center gap-2 font-bold text-white">
+          <i data-lucide="code-2" class="w-5 h-5 text-gold-400"></i>
+          <span>تعلم البرمجة بسهولة مع مصري (Masry Academy)</span>
+        </div>
+        <p>جميع الحقوق محفوظة © 2026 — أكاديمية المراحل الثلاث والشهادات المعتمدة</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== 3. CERTIFICATE PREVIEW & PNG EXPORT MODAL ==================== -->
+  <div id="certificateModal" class="hidden fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="relative w-full max-w-4xl glass-card rounded-3xl p-4 sm:p-7 border-2 border-gold-500/50 shadow-2xl space-y-5 my-auto fade-in">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-3 border-b border-slate-700/70 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gold-500 text-navy-950 flex items-center justify-center shadow">
+            <i data-lucide="award" class="w-6 h-6 stroke-[2.5]"></i>
+          </div>
+          <div>
+            <h3 id="certModalHeading" class="text-lg sm:text-xl font-black text-white">شهادة التخرج المعتمدة</h3>
+            <p id="certModalSubheading" class="text-xs text-slate-300">معاينة عالية الدقة — جاهزة للتحميل كصورة PNG أو الطباعة</p>
+          </div>
+        </div>
+        <button onclick="closeCertificateModal()" class="p-2 rounded-xl bg-navy-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 border border-slate-700 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- High-Res Canvas Certificate Preview -->
+      <div id="printCertificateArea" class="w-full bg-navy-950 rounded-2xl p-2 sm:p-4 border border-slate-700/80 flex items-center justify-center overflow-hidden shadow-inner">
+        <canvas id="certificateCanvas" width="1400" height="990" class="w-full h-auto max-h-[62vh] object-contain rounded-xl shadow-2xl"></canvas>
+      </div>
+
+      <!-- Status / Preview Note (if previewing before completion) -->
+      <div id="certPreviewNotice" class="hidden p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-bold flex items-center gap-2.5">
+        <i data-lucide="info" class="w-5 h-5 text-amber-400 shrink-0"></i>
+        <span id="certPreviewNoticeText">هذه معاينة لشهادتك القادمة! أكمل كورسات المرحلة لفتح التحميل الرسمي.</span>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button onclick="closeCertificateModal()" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-600 transition-colors cursor-pointer">
+          إغلاق المعاينة
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="printCertificate()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-electric-600 hover:bg-electric-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all cursor-pointer">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>طباعة الشهادة</span>
+          </button>
+
+          <button id="downloadPngBtn" onclick="downloadCertificatePNG()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-l from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-navy-950 font-black text-xs sm:text-sm shadow-lg gold-glow transition-all cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4 stroke-[2.5]"></i>
+            <span>تحميل الشهادة كصورة PNG</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT DATA & LOGIC ==================== -->
+  <script>
+    // 1. 3 Educational Stages Definition
+    const stagesData = [
+      {
+        id: 1,
+        stageNumberText: 'المرحلة الأولى',
+        title: 'مسار تطوير المواقع (Web Development)',
+        degreeTitle: 'مطور مواقع ويب محترف',
+        description: 'إتقان أساسيات البرمجة، هيكلة الصفحات بـ HTML5، التصميم الاحترافي بـ CSS3، والبرمجة التفاعلية بـ JavaScript.',
+        courseIds: [1, 2, 3, 4],
+        icon: 'globe',
+        themeName: 'الأزرق الكحلي والذهبي',
+        badgeClasses: 'bg-blue-950/90 border-amber-400/50 text-amber-300',
+        headerGradient: 'from-slate-900 via-blue-950 to-indigo-950',
+        borderAccent: 'border-amber-400/50',
+        progressGradient: 'from-amber-400 to-yellow-500',
+        certPalette: {
+          bgDark: '#06112b',
+          bgMid: '#0c2152',
+          primaryAccent: '#facc15',   // Gold
+          secondaryAccent: '#fde047', // Light Gold
+          borderOuter: '#eab308',
+          borderInner: '#3b82f6',
+          sealFill: '#0b1d47',
+          sealStroke: '#facc15',
+          titleColor: '#fde047',
+          subtitleColor: '#93c5fd',
+          badgeBg: 'rgba(250, 204, 21, 0.16)'
+        }
+      },
+      {
+        id: 2,
+        stageNumberText: 'المرحلة الثانية',
+        title: 'مسار تطبيقات الموبايل (Mobile Apps)',
+        degreeTitle: 'مطور تطبيقات موبايل معتمد',
+        description: 'بناء واجهات متجاوبة، أساسيات تطبيقات Android و iOS، تصميم تجربة المستخدم UI/UX، وتطوير التطبيقات بـ Flutter & Dart.',
+        courseIds: [5, 6, 7, 8],
+        icon: 'smartphone',
+        themeName: 'الأخضر الزمردي والفضي',
+        badgeClasses: 'bg-emerald-950/90 border-emerald-400/50 text-emerald-300',
+        headerGradient: 'from-slate-900 via-emerald-950 to-teal-950',
+        borderAccent: 'border-emerald-400/50',
+        progressGradient: 'from-emerald-400 to-slate-200',
+        certPalette: {
+          bgDark: '#041f18',
+          bgMid: '#063b2e',
+          primaryAccent: '#e2e8f0',   // Silver
+          secondaryAccent: '#34d399', // Emerald
+          borderOuter: '#cbd5e1',
+          borderInner: '#10b981',
+          sealFill: '#052e24',
+          sealStroke: '#e2e8f0',
+          titleColor: '#6ee7b7',
+          subtitleColor: '#cbd5e1',
+          badgeBg: 'rgba(52, 211, 153, 0.16)'
+        }
+      },
+      {
+        id: 3,
+        stageNumberText: 'المرحلة الثالثة',
+        title: 'مسار ألعاب الموبايل والمحترفين (Game Dev)',
+        degreeTitle: 'مطور ألعاب ومبرمج شامل',
+        description: 'الدخول إلى عالم صناعة الألعاب، الفيزياء والإحداثيات 2D، وبناء مشروع التخرج الشامل (لعبة ركلات الجزاء التفاعلية).',
+        courseIds: [9, 10, 11],
+        icon: 'gamepad-2',
+        themeName: 'البنفسجي الملكي والذهبي',
+        badgeClasses: 'bg-purple-950/90 border-purple-400/50 text-purple-300',
+        headerGradient: 'from-slate-900 via-purple-950 to-indigo-950',
+        borderAccent: 'border-purple-400/50',
+        progressGradient: 'from-purple-400 to-amber-400',
+        certPalette: {
+          bgDark: '#16082b',
+          bgMid: '#2a0f52',
+          primaryAccent: '#facc15',   // Gold
+          secondaryAccent: '#c084fc', // Royal Purple
+          borderOuter: '#facc15',
+          borderInner: '#a855f7',
+          sealFill: '#220b42',
+          sealStroke: '#facc15',
+          titleColor: '#fde047',
+          subtitleColor: '#e9d5ff',
+          badgeBg: 'rgba(192, 132, 252, 0.18)'
+        }
+      }
+    ];
+
+    // 2. All 11 Courses Data (Distributed across the 3 Stages + Hints & Solution Code)
+    const coursesData = [
+      {
+        id: 1,
+        stageId: 1,
+        category: 'web',
+        categoryLabel: 'أساسيات البرمجة',
+        duration: '12 دقيقة',
+        title: 'أساسيات البرمجة والتفكير المنطقي',
+        subtitle: 'افهم كيف يفكر الكمبيوتر، وما هي المتغيرات والشروط والقرارات البرمجية بأسلوب ممتع.',
+        icon: 'cpu',
+        color: 'from-blue-500 to-indigo-600',
+        explanation: [
+          {
+            heading: '1. ما هي البرمجة ببساطة؟',
+            text: 'البرمجة هي إعطاء أوامر واضحة ومرتبة للكمبيوتر أو الموبايل لينفذها بدقة. تماماً مثل وصفة الطعام أو خطة مباراة كرة قدم!'
+          },
+          {
+            heading: '2. المتغيرات (Variables)',
+            text: 'المتغير هو صندوق نحفظ بداخله معلومة مثل اسم اللاعب أو عدد النقاط (Score)، ويمكننا تغيير قيمته أثناء تشغيل البرنامج.'
+          },
+          {
+            heading: '3. الشروط (If / Else)',
+            text: 'تُستخدم لاتخاذ القرارات: مثلاً "إذا كانت نقاط اللاعب أكبر من 100، اكتب له مبروك الفوز!".'
+          }
+        ],
+        diagramSvg: `
+          <svg viewBox="0 0 320 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="95" y="10" width="130" height="36" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+            <text x="160" y="33" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13">نقاط اللاعب = 120</text>
+            <line x1="160" y1="46" x2="160" y2="72" stroke="#facc15" stroke-width="2"/>
+            <polygon points="160,72 225,105 160,138 95,105" fill="#0f172a" stroke="#facc15" stroke-width="2"/>
+            <text x="160" y="109" text-anchor="middle" fill="#fde047" font-family="Cairo" font-weight="bold" font-size="11">هل النقاط &gt; 100؟</text>
+            <line x1="95" y1="105" x2="55" y2="105" stroke="#34d399" stroke-width="2"/>
+            <line x1="55" y1="105" x2="55" y2="148" stroke="#34d399" stroke-width="2"/>
+            <rect x="10" y="148" width="95" height="38" rx="8" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+            <text x="57" y="171" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="bold" font-size="11">نعم: فوز! 🏆</text>
+            <line x1="225" y1="105" x2="265" y2="105" stroke="#fb7185" stroke-width="2"/>
+            <line x1="265" y1="105" x2="265" y2="148" stroke="#fb7185" stroke-width="2"/>
+            <rect x="215" y="148" width="95" height="38" rx="8" fill="#881337" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="262" y="171" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="bold" font-size="11">لا: حاول مجدداً</text>
+          </svg>
+        `,
+        proTip: 'المبرمج الذكي يكتب الخطوات على ورقة أولاً قبل أن يكتب حرفاً واحداً من الكود.',
+        challenge: 'غيّر قيمة المتغير score في الكود من 120 إلى 80 واضغط "تشغيل / معاينة الكود" لترى كيف تتغير النتيجة تلقائياً!',
+        hint: 'ابحث في قسم <script> عن السطر: let score = 120; واستبدل الرقم 120 بالرقم 80 لكي يتحقق شرط else.',
+        starterCode: `<div style="font-family: Tahoma; text-align: center; padding: 30px; background: #0f172a; color: white; border-radius: 16px;">
+  <h2>نظام حساب الفوز 🏆</h2>
+  <p id="result" style="font-size: 22px; color: #facc15; font-weight: bold;"></p>
+</div>
+
+<script>
+  // جرب تغيير الرقم 120 إلى رقم أقل من 100
+  let score = 120;
+  let playerName = "بطل البرمجة";
+
+  if (score >= 100) {
+    document.getElementById("result").innerText = "مبروك يا " + playerName + "! لقد فزت بمجموع: " + score;
+  } else {
+    document.getElementById("result").innerText = "حاول مرة أخرى يا " + playerName + "! نقاطك: " + score;
+  }
+<\/script>`,
+        solutionCode: `<div style="font-family: Tahoma; text-align: center; padding: 30px; background: #0f172a; color: white; border-radius: 16px;">
+  <h2>نظام حساب الفوز 🏆</h2>
+  <p id="result" style="font-size: 22px; color: #fb7185; font-weight: bold;"></p>
+</div>
+
+<script>
+  // تم تعديل النقاط إلى 80 لتجربة الشرط البديل
+  let score = 80;
+  let playerName = "بطل البرمجة";
+
+  if (score >= 100) {
+    document.getElementById("result").innerText = "مبروك يا " + playerName + "! لقد فزت بمجموع: " + score;
+  } else {
+    document.getElementById("result").innerText = "حاول مرة أخرى يا " + playerName + "! نقاطك: " + score;
+  }
+<\/script>`,
+        quiz: {
+          question: 'في البرمجة، ما هي وظيفة جملة الشرط (if / else)؟',
+          options: [
+            'تلوين خلفية الموقع باللون الأزرق فقط',
+            'اتخاذ قرارات مختلفة بناءً على تحقق شرط معين',
+            'حذف جميع الملفات من الجهاز',
+            'إغلاق متصفح الإنترنت'
+          ],
+          correctIndex: 1,
+          explanation: 'أحسنت! جملة الشرط (if / else) تجعل البرنامج ذكياً وقادراً على اتخاذ القرار المناسب حسب البيانات.'
+        }
+      },
+      {
+        id: 2,
+        stageId: 1,
+        category: 'web',
+        categoryLabel: 'تطوير المواقع',
+        duration: '15 دقيقة',
+        title: 'تصميم صفحات الويب باستخدام HTML5',
+        subtitle: 'تعلم بناء الهيكل الأساسي لأي موقع إلكتروني من عناوين وفقرات وأزرار وصور.',
+        icon: 'file-code',
+        color: 'from-orange-500 to-amber-600',
+        explanation: [
+          {
+            heading: '1. ما هي لغة HTML5؟',
+            text: 'هي الهيكل العظمي لأي موقع تراه على الإنترنت. بدون HTML لا توجد نصوص ولا أزرار ولا صور في الصفحة.'
+          },
+          {
+            heading: '2. الوسوم (Tags)',
+            text: 'نكتب العناصر داخل أقواس زاوية مثل <h1> للعنوان الرئيسي، و <p> للفقرات النصية، و <button> للأزرار.'
+          },
+          {
+            heading: '3. تنظيم الصفحة',
+            text: 'استخدام وسوم منظمة يجعل موقعك سريعاً وسهل الفهم لمحركات البحث والمستخدمين.'
+          }
+        ],
+        diagramSvg: `
+          <svg viewBox="0 0 320 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="12" width="280" height="176" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+            <rect x="35" y="25" width="250" height="34" rx="8" fill="#1d4ed8"/>
+            <text x="160" y="47" text-anchor="middle" fill="#fff" font-family="monospace" font-size="13">&lt;h1&gt; عنوان الموقع &lt;/h1&gt;</text>
+            <rect x="35" y="70" width="250" height="52" rx="8" fill="#1e293b" stroke="#64748b"/>
+            <text x="160" y="100" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="12">&lt;p&gt; فقرة تعريفية بالمحتوى &lt;/p&gt;</text>
+            <rect x="90" y="135" width="140" height="36" rx="10" fill="#facc15"/>
+            <text x="160" y="158" text-anchor="middle" fill="#0f172a" font-family="monospace" font-weight="bold" font-size="12">&lt;button&gt; اضغط هنا &lt;/button&gt;</text>
+          </svg>
+        `,
+        proTip: 'تأكد دائماً من إغلاق الوسم المفتوح مثل <h1>...</h1> ليظهر التصميم بشكل سليم.',
+        challenge: 'غيّر النص داخل وسم <h1> إلى اسمك الشخصي، وأضف فقرة <p> جديدة تصف حلمك في البرمجة!',
+        hint: 'عدّل الجملة الموجودة بين <h1> و </h1>، ثم اكتب سطراً جديداً أسفل الفقرة الأولى يبدأ بـ <p> وينتهي بـ </p>.',
+        starterCode: `<div dir="rtl" style="font-family: Tahoma; padding: 24px; background: #f8fafc; border-radius: 14px; border: 2px solid #2563eb;">
+  <h1 style="color: #1e3a8a;">أهلاً بك في موقعي الأول! 🚀</h1>
+  <p style="color: #334155; font-size: 16px;">
+    أنا أتعلم الآن لغة HTML5 لبناء مواقع ويب احترافية مع مصري.
+  </p>
+  <button style="background: #facc15; color: #0f172a; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+    اشترك في قناتي
+  </button>
+</div>`,
+        solutionCode: `<div dir="rtl" style="font-family: Tahoma; padding: 24px; background: #f8fafc; border-radius: 14px; border: 2px solid #2563eb;">
+  <h1 style="color: #1e3a8a;">أهلاً بك في موقع مبرمج المستقبل! 🚀</h1>
+  <p style="color: #334155; font-size: 16px;">
+    أنا أتعلم الآن لغة HTML5 لبناء مواقع ويب احترافية مع مصري.
+  </p>
+  <p style="color: #0f766e; font-size: 15px; font-weight: bold;">
+    حلمي أن أصبح مطور مواقع وتطبيقات عالمي وأبني مشاريع تفيد الناس!
+  </p>
+  <button style="background: #facc15; color: #0f172a; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+    اشترك في قناتي
+  </button>
+</div>`,
+        quiz: {
+          question: 'أي وسم في HTML5 يُستخدم لكتابة العنوان الرئيسي الأكبر في الصفحة؟',
+          options: [
+            '<p>',
+            '<h1>',
+            '<button>',
+            '<img />'
+          ],
+          correctIndex: 1,
+          explanation: 'ممتاز! وسم <h1> هو المسؤول عن العنوان الرئيسي الأهم والأكبر في صفحة الويب.'
+        }
+      },
+      {
+        id: 3,
+        stageId: 1,
+        category: 'web',
+        categoryLabel: 'تطوير المواقع',
+        duration: '18 دقيقة',
+        title: 'تنسيق وتصميم المواقع الاحترافية CSS3',
+        subtitle: 'أضف الألوان الجذابة، الظلال، الحواف الدائرية، والحركات الانسيابية لمواقعك.',
+        icon: 'palette',
+        color: 'from-cyan-500 to-blue-600',
+        explanation: [
+          {
+            heading: '1. دور لغة CSS3',
+            text: 'إذا كانت HTML هي البناء الخرساني، فإن CSS هي الدهانات والديكور والإضاءة التي تجعل الموقع مبهراً للزوار.'
+          },
+          {
+            heading: '2. الألوان والخلفيات المتدرجة',
+            text: 'يمكنك استخدام خاصية background: linear-gradient لعمل خلفيات احترافية تجمع بين الأزرق والذهبي.'
+          },
+          {
+            heading: '3. الحواف والظلال (Border-Radius & Shadow)',
+            text: 'إضافة border-radius: 16px تجعل الأزرار والبطاقات عصرية وناعمة بدلاً من الزوايا الحادة.'
+          }
+        ],
+        diagramSvg: `
+          <svg viewBox="0 0 320 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="35" width="115" height="130" rx="4" fill="#334155" stroke="#94a3b8"/>
+            <text x="77" y="95" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="12">HTML فقط</text>
+            <text x="77" y="115" text-anchor="middle" fill="#94a3b8" font-family="Cairo" font-size="10">(بدون تنسيق)</text>
+            <path d="M145,100 L175,100" stroke="#facc15" stroke-width="3"/>
+            <rect x="185" y="35" width="115" height="130" rx="20" fill="#1d4ed8" stroke="#facc15" stroke-width="2.5"/>
+            <text x="242" y="95" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13">+ CSS3 ✨</text>
+            <text x="242" y="115" text-anchor="middle" fill="#fde047" font-family="Cairo" font-size="10">(ألوان وظلال)</text>
+          </svg>
+        `,
+        proTip: 'التناسق بين 3 ألوان رئيسية فقط (مثل الكحلي، الأزرق، والذهبي) يعطي موقعك هوية بصرية فخمة.',
+        challenge: 'غيّر قيمة border-radius من 20px إلى 50px، وغيّر لون الخلفية إلى اللون الأخضر #059669 وشاهد الفرق!',
+        hint: 'داخل كلاس .hero-card في وسم <style>، عدّل سطر background إلى #059669 وعدّل border-radius إلى 50px.',
+        starterCode: `<style>
+  .hero-card {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    font-family: Tahoma;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+    border: 2px solid #facc15;
+  }
+  .gold-btn {
+    background: #facc15;
+    color: #0f172a;
+    padding: 12px 26px;
+    border-radius: 12px;
+    font-weight: bold;
+    border: none;
+    margin-top: 12px;
+  }
+</style>
+
+<div class="hero-card">
+  <h2>تصميم احترافي بلغة CSS3 🎨</h2>
+  <p>الألوان المتدرجة والحواف الدائرية تصنع الفارق!</p>
+  <button class="gold-btn">زر ذهبي متألق</button>
+</div>`,
+        solutionCode: `<style>
+  .hero-card {
+    background: #059669;
+    color: white;
+    padding: 30px;
+    border-radius: 50px;
+    text-align: center;
+    font-family: Tahoma;
+    box-shadow: 0 10px 25px rgba(5, 150, 105, 0.45);
+    border: 3px solid #facc15;
+  }
+  .gold-btn {
+    background: #facc15;
+    color: #0f172a;
+    padding: 12px 26px;
+    border-radius: 25px;
+    font-weight: bold;
+    border: none;
+    margin-top: 12px;
+  }
+</style>
+
+<div class="hero-card">
+  <h2>تصميم احترافي بلغة CSS3 🎨</h2>
+  <p>تم تطبيق اللون الأخضر الزمردي والحواف الدائرية 50px!</p>
+  <button class="gold-btn">زر ذهبي متألق</button>
+</div>`,
+        quiz: {
+          question: 'ما هي الخاصية في CSS التي تجعل زوايا البطاقة أو الزر دائرية وناعمة؟',
+          options: [
+            'font-size',
+            'border-radius',
+            'text-align',
+            'margin-top'
+          ],
+          correctIndex: 1,
+          explanation: 'رائع! خاصية border-radius هي المسؤولة عن تدوير زوايا العناصر في CSS.'
+        }
+      },
+      {
+        id: 4,
+        stageId: 1,
+        category: 'web',
+        categoryLabel: 'تطوير المواقع',
+        duration: '20 دقيقة',
+        title: 'برمجة المواقع التفاعلية JavaScript',
+        subtitle: 'اجعل موقعك حياً يتفاعل مع نقرات المستخدم، العدادات، والرسائل الفورية.',
+        icon: 'zap',
+        color: 'from-yellow-400 to-amber-600',
+        explanation: [
+          {
+            heading: '1. عقل الموقع النابض',
+            text: 'لغة JavaScript هي التي تحول الصفحة من مجرد صورة ثابتة إلى تطبيق حي يستجيب لضغطات الأزرار.'
+          },
+          {
+            heading: '2. الأحداث (Events - onclick)',
+            text: 'يمكننا ربط أي زر بدالة برمجية (Function) تعمل فور ضغط المستخدم عليه.'
+          },
+          {
+            heading: '3. تعديل المحتوى لحظياً (DOM)',
+            text: 'تستطيع JavaScript تغيير النصوص والأرقام والألوان أمام عين المستخدم دون إعادة تحميل الصفحة.'
+          }
+        ],
+        diagramSvg: `
+          <svg viewBox="0 0 320 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="70" width="85" height="60" rx="12" fill="#facc15"/>
+            <text x="62" y="104" text-anchor="middle" fill="#0f172a" font-family="Cairo" font-weight="bold" font-size="12">ضغطة زر 👆</text>
+            <line x1="105" y1="100" x2="135" y2="100" stroke="#60a5fa" stroke-width="3"/>
+            <rect x="135" y="65" width="90" height="70" rx="12" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+            <text x="180" y="96" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11">JS Function</text>
+            <text x="180" y="114" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="11">count++</text>
+            <line x1="225" y1="100" x2="250" y2="100" stroke="#34d399" stroke-width="3"/>
+            <circle cx="280" cy="100" r="26" fill="#059669"/>
+            <text x="280" y="105" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="bold" font-size="14">+1 ⚡</text>
+          </svg>
+        `,
+        proTip: 'JavaScript هي اللغة الوحيدة التي تعمل مباشرة داخل كل متصفحات الويب، وتُستخدم أيضاً في الموبايل والألعاب!',
+        challenge: 'عدّل الكود بحيث يزيد العداد بمقدار 5 نقاط في كل ضغطة بدلاً من نقطة واحدة (likes += 5)!',
+        hint: 'داخل دالة addLike() في كود JavaScript، ابحث عن السطر likes += 1; وغيّر الرقم 1 إلى 5.',
+        starterCode: `<div dir="rtl" style="font-family: Tahoma; text-align: center; padding: 25px; background: #070d1f; color: white; border-radius: 16px;">
+  <h3>عداد الإعجابات التفاعلي ⚡</h3>
+  <div id="counter" style="font-size: 42px; font-weight: bold; color: #facc15; margin: 12px 0;">0</div>
+  <button onclick="addLike()" style="background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 10px; font-size: 16px; cursor: pointer;">
+    أعجبني الدرس 👍
+  </button>
+</div>
+
+<script>
+  let likes = 0;
+  function addLike() {
+    likes += 1; // جرب تغيير الرقم 1 إلى 5
+    document.getElementById("counter").innerText = likes;
+  }
+<\/script>`,
+        solutionCode: `<div dir="rtl" style="font-family: Tahoma; text-align: center; padding: 25px; background: #070d1f; color: white; border-radius: 16px;">
+  <h3>عداد الإعجابات التفاعلي ⚡ (+5 لكل ضغطة)</h3>
+  <div id="counter" style="font-size: 42px; font-weight: bold; color: #facc15; margin: 12px 0;">0</div>
+  <button onclick="addLike()" style="background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 10px; font-size: 16px; cursor: pointer;">
+    أعجبني الدرس (+5) 👍
+  </button>
+</div>
+
+<script>
+  let likes = 0;
+  function addLike() {
+    likes += 5; // تم التعديل ليزيد بمقدار 5 نقاط
+    document.getElementById("counter").innerText = likes;
+  }
+<\/script>`,
+        quiz: {
+          question: 'ما هو الحدث (Event) الذي نضعه على الزر لتنفيذ كود JavaScript عند الضغط عليه؟',
+          options: [
+            'onclick',
+            'color',
+            'font-family',
+            'href'
+          ],
+          correctIndex: 0,
+          explanation: 'إجابة صحيحة 100%! خاصية onclick تربط الزر بالدالة البرمجية التي تعمل فور النقر.'
+        }
+      },
+      {
+        id: 5,
+        stageId: 2,
+        category: 'mobile',
+        categoryLabel: 'تطبيقات الموبايل',
+        duration: '16 دقيقة',
+        title: 'بناء واجهات متجاوبة للموبايل والكمبيوتر Responsive',
+        subtitle: 'اجعل تطبيقك وموقعك يظهر بشكل مثالي على شاشات الهواتف الصغيرة والتابلت واللابتوب.',
+        icon: 'monitor-smartphone',
+        color: 'from-teal-500 to-emerald-600',
+        explanation: [
+          {
+            heading: '1. لماذا التصميم المتجاوب ضروري؟',
+            text: 'أكثر من 75% من الناس يتصفحون المواقع والتطبيقات من هواتفهم الذكية. إذا كان التصميم مخصصاً للكمبيوتر فقط فسيظهر مشوهاً على الموبايل.'
+          },
+          {
+            heading: '2. نظام Flexbox و Grid المرنة',
+            text: 'استخدام display: flex مع flex-wrap: wrap يسمح للبطاقات بالترتيب بجانب بعضها على الكمبيوتر وتحت بعضها تلقائياً على الموبايل.'
+          },
+          {
+            heading: '3. الوحدات النسبية (%)',
+            text: 'استخدام عرض نسبي مثل max-width: 100% يمنع ظهور شريط التمرير الأفقي المزعج.'
+          }
+        ],
+        diagramSvg: `
+          <svg viewBox="0 0 320 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="30" width="170" height="110" rx="10" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+            <rect x="32" y="45" width="44" height="80" rx="6" fill="#2563eb"/>
+            <rect x="83" y="45" width="44" height="80" rx="6" fill="#2563eb"/>
+            <rect x="134" y="45" width="44" height="80" rx="6" fill="#2563eb"/>
+            <text x="105" y="158" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="11">شاشة الكمبيوتر (أفقي)</text>
+
+            <rect x="225" y="25" width="70" height="125" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+            <rect x="235" y="38" width="50" height="28" rx="5" fill="#10b981"/>
+            <rect x="235" y="72" width="50" height="28" rx="5" fill="#10b981"/>
+            <rect x="235" y="106" width="50" height="28" rx="5" fill="#10b981"/>
+            <text x="260" y="168" text-anchor="middle" fill="#6ee7b7" font-family="Cairo" font-size="11">الموبايل (رأسي)</text>
+          </svg>
+        `,
+        proTip: 'دائماً اختبر واجهتك على شاشة ضيقة للتأكد أن الأزرار كبيرة وواضحة للمس بالإصبع.',
+        challenge: 'أضف بطاقة رابعة داخل حاوية flex في الكود، وشاهد كيف تتوزع البطاقات بمرونة تلقائية!',
+        hint: 'انسخ أحد أسطر <div class="box">...</div> وألصقه قبل إغلاق </div> الخاص بـ responsive-grid، ثم غيّر النص إلى "🚀 بطاقة 4".',
+        starterCode: `<style>
+  .responsive-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: Tahoma;
+    direction: rtl;
+  }
+  .box {
+    flex: 1 1 130px;
+    background: #065f46;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 4px solid #34d399;
+  }
+</style>
+
+<div class="responsive-grid">
+  <div class="box">📱 بطاقة 1</div>
+  <div class="box">💻 بطاقة 2</div>
+  <div class="box">🎮 بطاقة 3</div>
+</div>`,
+        solutionCode: `<style>
+  .responsive-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: Tahoma;
+    direction: rtl;
+  }
+  .box {
+    flex: 1 1 130px;
+    background: #065f46;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 4px solid #34d399;
+    font-weight: bold;
+  }
+</style>
+
+<div class="responsive-grid">
+  <div class="box">📱 بطاقة 1</div>
+  <div class="box">💻 بطاقة 2</div>
+  <div class="box">🎮 بطاقة 3</div>
+  <div class="box">🚀 بطاقة 4 (مضافة)</div>
+</div>`,
+        quiz: {
+          question: 'ما هي الخاصية في CSS Flexbox التي تسمح للعناصر بالنزول لسطر جديد تلقائياً في الشاشات الصغيرة؟',
+          options: [
+            'flex-wrap: wrap',
+            'font-weight: bold',
+            'color: red',
+            'display: none'
+          ],
+          correctIndex: 0,
+          explanation: 'أحسنت! flex-wrap: wrap تجعل العناصر مرنة وتلتف لسطر جديد عندما يضيق عرض الشاشة.'
+        }
+      },
+      {
+        id: 6,
+        stageId: 2,
+        category: 'mobile',
+        categoryLabel: 'تطبيقات الموبايل',
+        duration: '18 دقيقة',
+        title: 'أساسيات تطوير تطبيقات الموبايل',
+        subtitle: 'تعرف على الفرق بين تطبيقات Android و iOS وكيفية بناء شاشة تطبيق موبايل حقيقية.',
+        icon: 'smartphone',
+        color: 'from-emerald-500 to-teal-600',
+        explanation: [
+          {
+            heading: '1. أنظمة تشغيل الهواتف الذكية',
+            text: 'العالم ينقسم بشكل رئيسي إلى نظام Android (جوجل) ونظام iOS (آبل). اليوم يمكننا برمجة تطبيق واحد يعمل على النظامين معاً!'
+          },
+          {
+            heading: '2. مكونات شاشة الموبايل الأساسية',
+            text: 'أي تطبيق موبايل يتكون من شريط علوي (AppBar)، ومحتوى قابل للتمرير (ScrollView)، وشريط تنقل سفلي (Bottom Navigation).'
+          },
+          {
+            heading: '3. التفاعل باللمس',
+            text: 'في الموبايل نعتمد على اللمس والسحب (Touch & Swipe) بدلاً من مؤشر الماوس.'
+          }
+        ],
+        diagramSvg: `
+          <svg viewBox="0 0 320 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="105" y="10" width="110" height="180" rx="18" fill="#090d16" stroke="#34d399" stroke-width="2.5"/>
+            <rect x="113" y="22" width="94" height="24" rx="6" fill="#059669"/>
+            <text x="160" y="38" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="bold" font-size="10">AppBar العلوي</text>
+            <rect x="113" y="52" width="94" height="96" rx="6" fill="#1e293b"/>
+            <text x="160" y="102" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="10">محتوى التطبيق</text>
+            <rect x="113" y="154" width="94" height="24" rx="6" fill="#e2e8f0"/>
+            <text x="160" y="170" text-anchor="middle" fill="#0f172a" font-family="Cairo" font-weight="bold" font-size="9">شريط التنقل السفلي</text>
+          </svg>
+        `,
+        proTip: 'اجعل أهم الأزرار في تطبيق الموبايل في النصف السفلي من الشاشة ليسهل الوصول إليها بإبهام اليد.',
+        challenge: 'غيّر اسم التطبيق في الـ AppBar العلوي إلى اسم تطبيقك الخاص، وأضف إشعاراً جديداً في القائمة!',
+        hint: 'عدّل النص "📱 تطبيقي الذكي" في أعلى الكود، ثم أضف <div> جديد داخل قسم Body بنفس تنسيق البطاقتين السابقتين.',
+        starterCode: `<div dir="rtl" style="width: 270px; margin: auto; background: #0f172a; border: 4px solid #334155; border-radius: 28px; overflow: hidden; font-family: Tahoma; color: white;">
+  <!-- AppBar -->
+  <div style="background: #059669; padding: 14px; text-align: center; font-weight: bold;">
+    📱 تطبيقي الذكي
+  </div>
+  <!-- Body -->
+  <div style="padding: 16px;">
+    <div style="background: #1e293b; padding: 12px; border-radius: 12px; margin-bottom: 10px;">
+      🔔 لديك 3 رسائل جديدة
+    </div>
+    <div style="background: #1e293b; padding: 12px; border-radius: 12px;">
+      ⭐ رصيد نقاطك: 450 نقطة
+    </div>
+  </div>
+  <!-- Bottom Nav -->
+  <div style="background: #040814; padding: 10px; display: flex; justify-content: space-around; color: #34d399; font-size: 13px;">
+    <span>الرئيسية</span>
+    <span>حسابي</span>
+    <span>الإعدادات</span>
+  </div>
+</div>`,
+        solutionCode: `<div dir="rtl" style="width: 270px; margin: auto; background: #0f172a; border: 4px solid #34d399; border-radius: 28px; overflow: hidden; font-family: Tahoma; color: white;">
+  <!-- AppBar -->
+  <div style="background: #059669; padding: 14px; text-align: center; font-weight: bold;">
+    🚀 تطبيق أكاديمية مصري
+  </div>
+  <!-- Body -->
+  <div style="padding: 16px;">
+    <div style="background: #1e293b; padding: 12px; border-radius: 12px; margin-bottom: 10px;">
+      🔔 لديك 3 رسائل جديدة
+    </div>
+    <div style="background: #1e293b; padding: 12px; border-radius: 12px; margin-bottom: 10px;">
+      ⭐ رصيد نقاطك: 450 نقطة
+    </div>
+    <div style="background: #064e3b; padding: 12px; border-radius: 12px; border: 1px solid #34d399;">
+      🏆 إشعار جديد: اقتربت من شهادة الموبايل!
+    </div>
+  </div>
+  <!-- Bottom Nav -->
+  <div style="background: #040814; padding: 10px; display: flex; justify-content: space-around; color: #34d399; font-size: 13px;">
+    <span>الرئيسية</span>
+    <span>حسابي</span>
+    <span>الإعدادات</span>
+  </div>
+</div>`,
+        quiz: {
+          question: 'ما هو الجزء الذي يوضع في أسفل شاشة تطبيق الموبايل للتنقل السريع بين الصفحات؟',
+          options: [
+            'Bottom Navigation Bar (شريط التنقل السفلي)',
+            'لوحة المفاتيح الخارجية',
+            'سلك الشاحن',
+            'خلفية سطح المكتب'
+          ],
+          correctIndex: 0,
+          explanation: 'ممتاز! شريط التنقل السفلي (Bottom Navigation) هو المعيار الأشهر في تطبيقات الموبايل الحديثة.'
+        }
+      },
+      {
+        id: 7,
+        stageId: 2,
+        category: 'mobile',
+        categoryLabel: 'تطبيقات الموبايل',
+        duration: '17 دقيقة',
+        title: 'تصميم واجهات تطبيقات الموبايل UI/UX',
+        subtitle: 'تعلم أسرار تجربة المستخدم وتصميم شاشات تطبيقات مريحة للعين وسهلة الاستخدام.',
+        icon: 'layout',
+        color: 'from-pink-500 to-rose-600',
+        explanation: [
+          {
+            heading: '1. الفرق بين UI و UX',
+            text: 'UI هو الشكل الجمالي والألوان والأيقونات. أما UX فهو سهولة رحلة المستخدم داخل التطبيق دون تعقيد.'
+          },
+          {
+            heading: '2. التباين اللوني (Contrast)',
+            text: 'يجب أن يكون النص واضحاً جداً فوق الخلفية (مثل نص أبيض أو ذهبي فوق خلفية داكنة).'
+          },
+          {
+            heading: '3. المسافات البيضاء (Padding & Spacing)',
+            text: 'ترك فراغات مريحة حول العناصر يمنع التزاحم ويجعل التطبيق يبدو احترافياً وعالمياً.'
+          }
+        ],
+        diagramSvg: `
+          <svg viewBox="0 0 320 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="100" r="65" fill="#10b981" fill-opacity="0.35" stroke="#34d399" stroke-width="2"/>
+            <text x="85" y="104" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="bold" font-size="14">UI 🎨</text>
+            <circle cx="210" cy="100" r="65" fill="#e2e8f0" fill-opacity="0.2" stroke="#e2e8f0" stroke-width="2"/>
+            <text x="235" y="104" text-anchor="middle" fill="#e2e8f0" font-family="Cairo" font-weight="bold" font-size="14">UX 🧠</text>
+            <text x="160" y="104" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="black" font-size="11">تطبيق ناجح</text>
+          </svg>
+        `,
+        proTip: 'المستخدم يحكم على تطبيقك في أول 3 ثوانٍ من فتحه، لذا اهتم بالواجهة الترحيبية والوضوح.',
+        challenge: 'عدّل لون زر "تأكيد الاختيار" في بطاقة UI/UX ليكون بلون زمردي متوهج #10b981 وجرب تأثير الضغط!',
+        hint: 'في وسم <button>، ابحث عن background: #2563eb; وغيّرها إلى background: #10b981; color: #041f18;.',
+        starterCode: `<div dir="rtl" style="max-width: 300px; margin: auto; background: linear-gradient(180deg, #0e1733, #070d1f); padding: 22px; border-radius: 24px; color: white; font-family: Tahoma; border: 1px solid #34d399;">
+  <span style="background: rgba(52,211,153,0.2); color: #34d399; padding: 4px 10px; border-radius: 20px; font-size: 12px;">عرض خاص</span>
+  <h3 style="margin: 12px 0 6px;">باقة المبرمج المحترف</h3>
+  <p style="color: #94a3b8; font-size: 13px; line-height: 1.6;">تصميم نظيف، مساحات مريحة، وتباين ألوان مثالي لتجربة مستخدم رائعة.</p>
+  <button onclick="this.innerText='تم التفعيل بنجاح ✓'" style="width: 100%; margin-top: 14px; padding: 12px; border-radius: 14px; border: none; background: #2563eb; color: white; font-weight: bold; cursor: pointer;">
+    تأكيد الاختيار
+  </button>
+</div>`,
+        solutionCode: `<div dir="rtl" style="max-width: 300px; margin: auto; background: linear-gradient(180deg, #063b2e, #041f18); padding: 22px; border-radius: 24px; color: white; font-family: Tahoma; border: 2px solid #34d399;">
+  <span style="background: rgba(52,211,153,0.2); color: #6ee7b7; padding: 4px 10px; border-radius: 20px; font-size: 12px;">عرض خاص UI/UX</span>
+  <h3 style="margin: 12px 0 6px;">باقة المبرمج المحترف</h3>
+  <p style="color: #cbd5e1; font-size: 13px; line-height: 1.6;">تصميم نظيف، مساحات مريحة، وتباين ألوان مثالي لتجربة مستخدم رائعة.</p>
+  <button onclick="this.innerText='تم التفعيل بنجاح ✓'" style="width: 100%; margin-top: 14px; padding: 12px; border-radius: 14px; border: none; background: #10b981; color: #041f18; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);">
+    تأكيد الاختيار
+  </button>
+</div>`,
+        quiz: {
+          question: 'على ماذا يركز علم تجربة المستخدم (UX) في تطبيقات الموبايل؟',
+          options: [
+            'سهولة استخدام التطبيق ووضوح الخطوات للمستخدم',
+            'زيادة حجم الملفات بدون فائدة',
+            'إخفاء أزرار الرجوع عن المستخدم',
+            'استخدام خطوط صغيرة غير مقروءة'
+          ],
+          correctIndex: 0,
+          explanation: 'صحيح! UX يهدف إلى جعل استخدام التطبيق سلساً وممتعاً ومفهوماً لأي مستخدم.'
+        }
+      },
+      {
+        id: 8,
+        stageId: 2,
+        category: 'mobile',
+        categoryLabel: 'تطبيقات الموبايل',
+        duration: '22 دقيقة',
+        title: 'برمجة تطبيقات الهواتف الذكية Flutter & Dart',
+        subtitle: 'اكتب كوداً واحداً لبناء تطبيقات تعمل بسرعة فائقة على أندرويد وآيفون معاً.',
+        icon: 'layers',
+        color: 'from-sky-400 to-emerald-600',
+        explanation: [
+          {
+            heading: '1. ما هو إطار عمل Flutter؟',
+            text: 'Flutter هو أداة من شركة جوجل تتيح لك بناء تطبيقات موبايل حقيقية بكود واحد بلغة Dart.'
+          },
+          {
+            heading: '2. كل شيء عبارة عن Widget',
+            text: 'في Flutter، الزر عبارة عن Widget، النص Widget، والصورة Widget. نركبها معاً مثل مكعبات الليجو!'
+          },
+          {
+            heading: '3. ميزة Hot Reload',
+            text: 'تتيح لك رؤية تعديلات الكود على شاشة الموبايل في أقل من ثانية واحدة.'
+          }
+        ],
+        diagramSvg: `
+          <svg viewBox="0 0 320 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="95" y="15" width="130" height="45" rx="10" fill="#059669" stroke="#6ee7b7" stroke-width="2"/>
+            <text x="160" y="42" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13">كود Flutter واحد</text>
+            <line x1="130" y1="60" x2="75" y2="115" stroke="#e2e8f0" stroke-width="2.5"/>
+            <line x1="190" y1="60" x2="245" y2="115" stroke="#e2e8f0" stroke-width="2.5"/>
+            <rect x="20" y="115" width="110" height="55" rx="12" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+            <text x="75" y="147" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13">تطبيق Android 🤖</text>
+            <rect x="190" y="115" width="110" height="55" rx="12" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="245" y="147" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13">تطبيق iOS 🍎</text>
+          </svg>
+        `,
+        proTip: 'فهمك لتركيب العناصر المتداخلة (Widgets) سيجعلك تبني أي تطبيق موبايل بسرعة خيالية.',
+        challenge: 'جرّب محاكي تطبيق المهام (To-Do Widget) في الأسفل: أضف مهمة رابعة في مصفوفة tasks وشاهدها تظهر في التطبيق!',
+        hint: 'داخل مصفوفة const tasks = [...] في قسم <script>، أضف فاصلة بعد العنصر الثالث ثم اكتب: "الحصول على شهادة مطور تطبيقات موبايل".',
+        starterCode: `<div dir="rtl" style="max-width: 290px; margin: auto; background: #041f18; border: 3px solid #10b981; border-radius: 24px; padding: 18px; color: white; font-family: Tahoma;">
+  <h3 style="color: #6ee7b7; margin-top: 0;">قائمة مهامي (Flutter Style)</h3>
+  <ul id="taskList" style="padding-right: 18px; line-height: 2;"></ul>
+</div>
+
+<script>
+  // جرب إضافة مهمة جديدة داخل القائمة
+  const tasks = [
+    "تعلم أساسيات Dart",
+    "بناء أول Widget",
+    "نشر التطبيق على المتجر"
+  ];
+
+  const list = document.getElementById("taskList");
+  tasks.forEach(item => {
+    const li = document.createElement("li");
+    li.innerText = "✅ " + item;
+    list.appendChild(li);
+  });
+<\/script>`,
+        solutionCode: `<div dir="rtl" style="max-width: 290px; margin: auto; background: #041f18; border: 3px solid #10b981; border-radius: 24px; padding: 18px; color: white; font-family: Tahoma;">
+  <h3 style="color: #6ee7b7; margin-top: 0;">قائمة مهامي (Flutter Style)</h3>
+  <ul id="taskList" style="padding-right: 18px; line-height: 2;"></ul>
+</div>
+
+<script>
+  // تمت إضافة المهمة الرابعة بنجاح
+  const tasks = [
+    "تعلم أساسيات Dart",
+    "بناء أول Widget",
+    "نشر التطبيق على المتجر",
+    "استلام شهادة مطور تطبيقات موبايل معتمد 🎓"
+  ];
+
+  const list = document.getElementById("taskList");
+  tasks.forEach(item => {
+    const li = document.createElement("li");
+    li.innerText = "✅ " + item;
+    list.appendChild(li);
+  });
+<\/script>`,
+        quiz: {
+          question: 'ما هي الميزة الأساسية لإطار عمل Flutter في تطوير تطبيقات الموبايل؟',
+          options: [
+            'كتابة كود واحد يعمل على Android و iOS معاً',
+            'يعمل على أجهزة الحاسوب القديمة فقط',
+            'لا يدعم اللغة العربية إطلاقاً',
+            'يُستخدم لتعديل الصور فقط'
+          ],
+          correctIndex: 0,
+          explanation: 'أحسنت! Flutter يسمح للمبرمج ببناء تطبيقات احترافية لنظامي Android و iOS من قاعدة كود واحدة.'
+        }
+      },
+      {
+        id: 9,
+        stageId: 3,
+        category: 'games',
+        categoryLabel: 'ألعاب الموبايل',
+        duration: '20 دقيقة',
+        title: 'مدخل إلى عالم تطوير الألعاب (Game Dev)',
+        subtitle: 'اكتشف سر حلقة اللعبة (Game Loop)، الإحداثيات X و Y، وتحريك الشخصيات على الشاشة.',
+        icon: 'gamepad-2',
+        color: 'from-purple-500 to-indigo-600',
+        explanation: [
+          {
+            heading: '1. كيف تعمل أي لعبة إلكترونية؟',
+            text: 'اللعبة هي عبارة عن حلقة سريعة تتكرر 60 مرة في الثانية (60 FPS): تمسح الشاشة، تحدث موقع اللاعب، ثم ترسمه من جديد!'
+          },
+          {
+            heading: '2. نظام الإحداثيات (X, Y)',
+            text: 'موقع أي شخصية أو كرة على شاشة اللعبة يُحدد برقمين: X (الموقع الأفقي يميناً ويساراً) و Y (الموقع الرأسي أعلى وأسفل).'
+          },
+          {
+            heading: '3. اكتشاف التصادم (Collision)',
+            text: 'عندما تتقاطع إحداثيات اللاعب مع إحداثيات العملة الذهبية أو الكرة، نزيد النقاط فوراً!'
+          }
+        ],
+        diagramSvg: `
+          <svg viewBox="0 0 320 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="20" width="260" height="160" rx="12" fill="#050914" stroke="#a855f7" stroke-width="2"/>
+            <line x1="50" y1="35" x2="260" y2="35" stroke="#c084fc" stroke-width="2"/>
+            <text x="265" y="39" fill="#c084fc" font-family="monospace" font-size="12">X</text>
+            <line x1="50" y1="35" x2="50" y2="165" stroke="#facc15" stroke-width="2"/>
+            <text x="45" y="175" fill="#facc15" font-family="monospace" font-size="12">Y</text>
+            <circle cx="165" cy="105" r="18" fill="#facc15"/>
+            <text x="165" y="109" text-anchor="middle" fill="#0f172a" font-family="monospace" font-weight="bold" font-size="10">⚽</text>
+            <text x="165" y="138" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="11">(X: 165, Y: 105)</text>
+          </svg>
+        `,
+        proTip: 'كل الألعاب الضخمة في العالم بدأت بفكرة بسيطة وتحريك مربع أو كرة على الشاشة!',
+        challenge: 'عدّل سرعة الكرة (speedX) من 3 إلى 7 في الكود واضغط تشغيل لترى الكرة تتحرك بسرعة صاروخية!',
+        hint: 'ابحث في كود JavaScript عن المتغير let speedX = 3; واستبدل الرقم 3 بالرقم 7.',
+        starterCode: `<div style="text-align: center; font-family: Tahoma; background: #16082b; padding: 12px; border-radius: 14px; color: white;">
+  <p style="margin: 0 0 8px; color: #facc15;">ملعب الفيزياء وحركة الكرة ⚽</p>
+  <canvas id="gameCanvas" width="320" height="180" style="background: #2a0f52; border: 2px solid #facc15; border-radius: 10px;"></canvas>
+</div>
+
+<script>
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+  let x = 50, y = 90;
+  let speedX = 3; // جرب تغيير السرعة إلى 7
+
+  function gameLoop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // رسم الكرة
+    ctx.beginPath();
+    ctx.arc(x, y, 16, 0, Math.PI * 2);
+    ctx.fillStyle = "#facc15";
+    ctx.fill();
+    ctx.closePath();
+
+    x += speedX;
+    if (x > canvas.width - 16 || x < 16) speedX = -speedX;
+    requestAnimationFrame(gameLoop);
+  }
+  gameLoop();
+<\/script>`,
+        solutionCode: `<div style="text-align: center; font-family: Tahoma; background: #16082b; padding: 12px; border-radius: 14px; color: white;">
+  <p style="margin: 0 0 8px; color: #facc15;">ملعب الفيزياء وحركة الكرة الصاروخية (سرعة 7) ⚡</p>
+  <canvas id="gameCanvas" width="320" height="180" style="background: #2a0f52; border: 2px solid #facc15; border-radius: 10px;"></canvas>
+</div>
+
+<script>
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+  let x = 50, y = 90;
+  let speedX = 7; // تم زيادة السرعة إلى 7
+
+  function gameLoop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.beginPath();
+    ctx.arc(x, y, 16, 0, Math.PI * 2);
+    ctx.fillStyle = "#facc15";
+    ctx.fill();
+    ctx.closePath();
+
+    x += speedX;
+    if (x > canvas.width - 16 || x < 16) speedX = -speedX;
+    requestAnimationFrame(gameLoop);
+  }
+  gameLoop();
+<\/script>`,
+        quiz: {
+          question: 'ما الذي يحدد موقع أي شخصية أو عنصر داخل شاشة اللعبة ثنائية الأبعاد؟',
+          options: [
+            'الإحداثيات الأفقية والرأسية (X و Y)',
+            'تاريخ ميلاد اللاعب',
+            'نوع بطارية الهاتف',
+            'حجم الخط في المتصفح'
+          ],
+          correctIndex: 0,
+          explanation: 'رائع يا بطل! الإحداثيات (X, Y) هي الأساس الذي يحدد مكان كل عنصر داخل عالم اللعبة.'
+        }
+      },
+      {
+        id: 10,
+        stageId: 3,
+        category: 'games',
+        categoryLabel: 'ألعاب الموبايل',
+        duration: '22 دقيقة',
+        title: 'برمجة ألعاب الموبايل ثنائية الأبعاد 2D',
+        subtitle: 'ابنِ لعبة موبايل تفاعلية باللمس مع نظام نقاط وتصادم ومؤثرات بصرية ممتعة.',
+        icon: 'trophy',
+        color: 'from-purple-600 to-amber-500',
+        explanation: [
+          {
+            heading: '1. التحكم باللمس والنقر في ألعاب الموبايل',
+            text: 'في ألعاب الموبايل، يجب أن يستجيب اللاعب فوراً للمس الشاشة (Touch / Click) بالقفز أو التسديد أو جمع النجوم.'
+          },
+          {
+            heading: '2. نظام النقاط والمكافآت (Score System)',
+            text: 'إعطاء اللاعب نقاطاً وتأثيراً صوتياً أو بصرياً عند إصابة الهدف يزيد من متعة اللعب وحماسه.'
+          },
+          {
+            heading: '3. توليد الأهداف عشوائياً (Math.random)',
+            text: 'نستخدم دالة العشوائية لجعل الهدف يظهر في مكان جديد في كل مرة يصيبه اللاعب.'
+          }
+        ],
+        diagramSvg: `
+          <svg viewBox="0 0 320 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="25" y="15" width="270" height="170" rx="16" fill="#16082b" stroke="#facc15" stroke-width="2"/>
+            <text x="160" y="42" text-anchor="middle" fill="#facc15" font-family="Cairo" font-weight="bold" font-size="13">Score: 50 🏆</text>
+            <circle cx="160" cy="105" r="24" fill="#7e22ce" stroke="#e9d5ff" stroke-width="2"/>
+            <text x="160" y="111" text-anchor="middle" fill="#fff" font-size="20">⭐</text>
+            <text x="160" y="162" text-anchor="middle" fill="#c084fc" font-family="Cairo" font-size="11">المس النجمة لجمع النقاط!</text>
+          </svg>
+        `,
+        proTip: 'أفضل ألعاب الموبايل هي التي يمكن لعبها بيد واحدة وبقواعد واضحة من أول لحظة.',
+        challenge: 'العب اللعبة المصغرة في شاشة المعاينة، وجرب زيادة النقاط بمقدار 10 في كل ضغطة بدلاً من 1!',
+        hint: 'داخل دالة hitStar() في كود JavaScript، ابحث عن السطر pts += 1; وغيّر الرقم 1 إلى 10.',
+        starterCode: `<div dir="rtl" style="text-align: center; font-family: Tahoma; background: #16082b; color: white; padding: 14px; border-radius: 16px;">
+  <div style="font-size: 18px; font-weight: bold; color: #facc15; margin-bottom: 8px;">
+    النقاط: <span id="scoreVal">0</span> ⭐ (اضغط على النجمة!)
+  </div>
+  <div id="arena" style="position: relative; width: 280px; height: 170px; margin: auto; background: #2a0f52; border-radius: 14px; border: 2px solid #a855f7; overflow: hidden;">
+    <button id="starBtn" onclick="hitStar()" style="position: absolute; top: 60px; left: 115px; font-size: 28px; background: none; border: none; cursor: pointer;">
+      ⭐
+    </button>
+  </div>
+</div>
+
+<script>
+  let pts = 0;
+  function hitStar() {
+    pts += 1; // جرب تغيير 1 إلى 10
+    document.getElementById("scoreVal").innerText = pts;
+    const btn = document.getElementById("starBtn");
+    btn.style.top = Math.floor(Math.random() * 120) + "px";
+    btn.style.left = Math.floor(Math.random() * 220) + "px";
+  }
+<\/script>`,
+        solutionCode: `<div dir="rtl" style="text-align: center; font-family: Tahoma; background: #16082b; color: white; padding: 14px; border-radius: 16px;">
+  <div style="font-size: 18px; font-weight: bold; color: #facc15; margin-bottom: 8px;">
+    النقاط: <span id="scoreVal">0</span> ⭐ (+10 لكل نجمة!)
+  </div>
+  <div id="arena" style="position: relative; width: 280px; height: 170px; margin: auto; background: #2a0f52; border-radius: 14px; border: 2px solid #facc15; overflow: hidden;">
+    <button id="starBtn" onclick="hitStar()" style="position: absolute; top: 60px; left: 115px; font-size: 28px; background: none; border: none; cursor: pointer;">
+      ⭐
+    </button>
+  </div>
+</div>
+
+<script>
+  let pts = 0;
+  function hitStar() {
+    pts += 10; // تم التعديل ليزيد بمقدار 10 نقاط في كل ضغطة
+    document.getElementById("scoreVal").innerText = pts;
+    const btn = document.getElementById("starBtn");
+    btn.style.top = Math.floor(Math.random() * 120) + "px";
+    btn.style.left = Math.floor(Math.random() * 220) + "px";
+  }
+<\/script>`,
+        quiz: {
+          question: 'ما هي الدالة في JavaScript التي نستخدمها لتغيير مكان الهدف عشوائياً داخل اللعبة؟',
+          options: [
+            'Math.random()',
+            'document.close()',
+            'alert()',
+            'window.print()'
+          ],
+          correctIndex: 0,
+          explanation: 'ممتاز! دالة Math.random() تولد أرقاماً عشوائية تجعل اللعبة متجددة وممتعة في كل مرة.'
+        }
+      },
+      {
+        id: 11,
+        stageId: 3,
+        category: 'games',
+        categoryLabel: 'مشروع التخرج الشامل',
+        duration: '25 دقيقة',
+        title: 'مشروع التخرج: بناء لعبة وتطبيق متكامل',
+        subtitle: 'اجمع كل ما تعلمته في HTML و CSS و JavaScript لبناء لعبة ركلات الجزاء التفاعلية!',
+        icon: 'award',
+        color: 'from-gold-400 to-purple-600',
+        explanation: [
+          {
+            heading: '1. دمج التصميم مع البرمجة والمنطق',
+            text: 'في مشروع التخرج هذا، ندمج واجهة مستخدم جذابة (HTML/CSS) مع منطق لعبة كرة قدم تفاعلية (JavaScript).'
+          },
+          {
+            heading: '2. كيف تعمل لعبة ركلات الجزاء؟',
+            text: 'تختار زاوية التسديد (يمين، وسط، يسار)، ويقفز الحارس بشكل عشوائي؛ إذا سددت في زاوية مختلفة تسجل هدفاً!'
+          },
+          {
+            heading: '3. تهانينا على إتمام المسار الشامل!',
+            text: 'بإتمامك لهذا المشروع واختباره، تحصل على لقب "مطور ألعاب ومبرمج شامل" وشهادتك الملكية الذهبية.'
+          }
+        ],
+        diagramSvg: `
+          <svg viewBox="0 0 320 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="15" width="280" height="170" rx="14" fill="#16082b" stroke="#facc15" stroke-width="2.5"/>
+            <rect x="70" y="25" width="180" height="65" fill="none" stroke="#fff" stroke-width="3"/>
+            <circle cx="160" cy="145" r="14" fill="#fff"/>
+            <path d="M160,130 L105,65" stroke="#facc15" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <text x="160" y="175" text-anchor="middle" fill="#fde047" font-family="Cairo" font-weight="bold" font-size="12">مشروع التخرج: تحدي ركلات الجزاء ⚽🏆</text>
+          </svg>
+        `,
+        proTip: 'أفضل طريقة لتطوير مستواك بعد هذا الكورس هي بناء مشاريعك الخاصة وتعديل الأكواد باستمرار.',
+        challenge: 'سدد الكرة في شاشة المعاينة، وجرب إضافة رسالة تهنئة باسمك عند تسجيل الأهداف!',
+        hint: 'في دالة shoot(playerChoice) داخل كود JavaScript، عدّل النص داخل document.getElementById(\'msg\').innerText ليحتوي على اسمك!',
+        starterCode: `<div dir="rtl" style="font-family: Tahoma; text-align: center; background: #16082b; color: white; padding: 18px; border-radius: 16px; border: 2px solid #facc15;">
+  <h3 style="margin-top: 0; color: #facc15;">⚽ تحدي ركلات الجزاء - مع مصري</h3>
+  <p id="msg" style="font-size: 16px; font-weight: bold; min-height: 24px;">اختر زاوية التسديد!</p>
+  <div style="font-size: 15px; margin-bottom: 12px;">الأهداف المسجلة: <span id="goals" style="color: #facc15; font-weight: bold;">0</span></div>
+  <div style="display: flex; justify-content: center; gap: 10px;">
+    <button onclick="shoot('يمين')" style="padding: 10px 16px; border-radius: 10px; border: none; background: #facc15; color: #0f172a; font-weight: bold; cursor: pointer;">يمين 🥅</button>
+    <button onclick="shoot('وسط')" style="padding: 10px 16px; border-radius: 10px; border: none; background: #facc15; color: #0f172a; font-weight: bold; cursor: pointer;">وسط 🥅</button>
+    <button onclick="shoot('يسار')" style="padding: 10px 16px; border-radius: 10px; border: none; background: #facc15; color: #0f172a; font-weight: bold; cursor: pointer;">يسار 🥅</button>
+  </div>
+</div>
+
+<script>
+  let goals = 0;
+  const dirs = ['يمين', 'وسط', 'يسار'];
+  function shoot(playerChoice) {
+    const keeperChoice = dirs[Math.floor(Math.random() * 3)];
+    if (playerChoice !== keeperChoice) {
+      goals++;
+      document.getElementById('goals').innerText = goals;
+      document.getElementById('msg').innerText = "جووووول عالمي! 🎉 الحارس قفز " + keeperChoice;
+    } else {
+      document.getElementById('msg').innerText = "تصدى لها الحارس في الـ" + keeperChoice + "! حاول مجدداً";
+    }
+  }
+<\/script>`,
+        solutionCode: `<div dir="rtl" style="font-family: Tahoma; text-align: center; background: #16082b; color: white; padding: 18px; border-radius: 16px; border: 2px solid #facc15;">
+  <h3 style="margin-top: 0; color: #facc15;">⚽ تحدي ركلات الجزاء - مشروع التخرج</h3>
+  <p id="msg" style="font-size: 16px; font-weight: bold; min-height: 24px; color: #e9d5ff;">اختر زاوية التسديد يا بطل!</p>
+  <div style="font-size: 15px; margin-bottom: 12px;">الأهداف المسجلة: <span id="goals" style="color: #facc15; font-weight: bold;">0</span></div>
+  <div style="display: flex; justify-content: center; gap: 10px;">
+    <button onclick="shoot('يمين')" style="padding: 10px 16px; border-radius: 10px; border: none; background: #facc15; color: #0f172a; font-weight: bold; cursor: pointer;">يمين 🥅</button>
+    <button onclick="shoot('وسط')" style="padding: 10px 16px; border-radius: 10px; border: none; background: #facc15; color: #0f172a; font-weight: bold; cursor: pointer;">وسط 🥅</button>
+    <button onclick="shoot('يسار')" style="padding: 10px 16px; border-radius: 10px; border: none; background: #facc15; color: #0f172a; font-weight: bold; cursor: pointer;">يسار 🥅</button>
+  </div>
+</div>
+
+<script>
+  let goals = 0;
+  const dirs = ['يمين', 'وسط', 'يسار'];
+  function shoot(playerChoice) {
+    const keeperChoice = dirs[Math.floor(Math.random() * 3)];
+    if (playerChoice !== keeperChoice) {
+      goals++;
+      document.getElementById('goals').innerText = goals;
+      document.getElementById('msg').innerText = "جووووول عالمي بأقدام خريج الأكاديمية! 🎉 الحارس قفز " + keeperChoice;
+    } else {
+      document.getElementById('msg').innerText = "تصدى لها الحارس في الـ" + keeperChoice + "! سدد مجدداً";
+    }
+  }
+<\/script>`,
+        quiz: {
+          question: 'في مشروع ركلات الجزاء، ما هي التقنيات الثلاث التي عملت معاً لبناء اللعبة؟',
+          options: [
+            'HTML للهيكلة + CSS للتصميم + JavaScript لمنطق اللعبة',
+            'برنامج الرسام فقط',
+            'ملف نصي فارغ بدون أكواد',
+            'الآلة الحاسبة اليدوية'
+          ],
+          correctIndex: 0,
+          explanation: 'ألف مبروك يا بطل! لقد أتقنت تكامل HTML و CSS و JavaScript لبناء تطبيقات وألعاب متكاملة.'
+        }
+      }
+    ];
+
+    // 3. State Management (localStorage)
+    const STORAGE_USER_KEY = 'masry_academy_user';
+    const STORAGE_COMPLETED_KEY = 'masry_academy_completed';
+
+    let currentUser = localStorage.getItem(STORAGE_USER_KEY) || '';
+    let completedCourses = JSON.parse(localStorage.getItem(STORAGE_COMPLETED_KEY) || '[]');
+    let activeCourseId = null;
+    let activeCertificateStageId = null;
+
+    // 4. Initialization on Page Load
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      if (currentUser) {
+        enterPlatform(currentUser, false);
+      }
+
+      // Handle Account Activation Form Submit
+      const activationForm = document.getElementById('activationForm');
+      activationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inputEl = document.getElementById('studentNameInput');
+        const errorEl = document.getElementById('nameErrorMsg');
+        const nameVal = inputEl.value.trim();
+
+        if (nameVal.length < 2) {
+          errorEl.classList.remove('hidden');
+          inputEl.focus();
+          return;
+        }
+
+        errorEl.classList.add('hidden');
+        localStorage.setItem(STORAGE_USER_KEY, nameVal);
+        currentUser = nameVal;
+
+        const successBox = document.getElementById('activationSuccessBox');
+        const successText = document.getElementById('activationSuccessText');
+        const activateBtn = document.getElementById('activateBtn');
+
+        activateBtn.disabled = true;
+        activateBtn.classList.add('opacity-60');
+        successText.innerText = `تم تفعيل الحساب بنجاح! أهلاً بك يا ${nameVal}`;
+        successBox.classList.remove('hidden');
+        lucide.createIcons();
+
+        setTimeout(() => {
+          enterPlatform(nameVal, true);
+        }, 1200);
+      });
+    });
+
+    function enterPlatform(userName, animateTransition) {
+      const gate = document.getElementById('activationGate');
+      const mainApp = document.getElementById('mainApp');
+
+      document.getElementById('headerUserName').innerText = userName;
+      document.getElementById('welcomeHeroBanner').innerText = `أهلاً بك يا ${userName}! تم تفعيل حسابك بنجاح`;
+
+      if (animateTransition) {
+        gate.style.transition = 'opacity 0.45s ease';
+        gate.style.opacity = '0';
+        setTimeout(() => {
+          gate.classList.add('hidden');
+          mainApp.classList.remove('hidden');
+          renderStagesAndCourses();
+          updateProgressUI();
+          lucide.createIcons();
+        }, 450);
+      } else {
+        gate.classList.add('hidden');
+        mainApp.classList.remove('hidden');
+        renderStagesAndCourses();
+        updateProgressUI();
+        lucide.createIcons();
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(STORAGE_USER_KEY);
+      currentUser = '';
+      const gate = document.getElementById('activationGate');
+      const mainApp = document.getElementById('mainApp');
+      const successBox = document.getElementById('activationSuccessBox');
+      const activateBtn = document.getElementById('activateBtn');
+      const inputEl = document.getElementById('studentNameInput');
+
+      inputEl.value = '';
+      successBox.classList.add('hidden');
+      activateBtn.disabled = false;
+      activateBtn.classList.remove('opacity-60');
+      gate.style.opacity = '1';
+
+      mainApp.classList.add('hidden');
+      gate.classList.remove('hidden');
+      showHomeView();
+    }
+
+    // 5. Render the 3 Progressive Educational Stages & Courses
+    function isStageCompleted(stage) {
+      return stage.courseIds.every(id => completedCourses.includes(id));
+    }
+
+    function getHighestEarnedDegree() {
+      let earned = 'طالب بالأكاديمية';
+      for (const stage of stagesData) {
+        if (isStageCompleted(stage)) {
+          earned = stage.degreeTitle;
+        }
+      }
+      return earned;
+    }
+
+    function renderStagesAndCourses() {
+      const container = document.getElementById('stagesContainer');
+
+      container.innerHTML = stagesData.map(stage => {
+        const stageCourses = coursesData.filter(c => stage.courseIds.includes(c.id));
+        const completedInStage = stage.courseIds.filter(id => completedCourses.includes(id)).length;
+        const totalInStage = stage.courseIds.length;
+        const stagePercent = Math.round((completedInStage / totalInStage) * 100);
+        const unlocked = isStageCompleted(stage);
+        const remainingCount = totalInStage - completedInStage;
+
+        return `
+          <div class="rounded-3xl border-2 ${stage.borderAccent} bg-gradient-to-br ${stage.headerGradient} p-5 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+            <!-- Stage Header & Certificate Action Panel -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-white/10 pb-6">
+              <div class="space-y-2.5 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-black border ${stage.badgeClasses}">
+                    <i data-lucide="${stage.icon}" class="w-4 h-4"></i>
+                    ${stage.stageNumberText} (${totalInStage} كورسات)
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-200">
+                    <i data-lucide="award" class="w-3.5 h-3.5 text-gold-400"></i>
+                    اللقب: <strong class="text-white">${stage.degreeTitle}</strong>
+                  </span>
+                  <span class="text-[11px] text-slate-300 font-semibold">
+                    (تصميم الشهادة: ${stage.themeName})
+                  </span>
+                </div>
+
+                <h3 class="text-xl sm:text-3xl font-black text-white">
+                  ${stage.title}
+                </h3>
+                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                  ${stage.description}
+                </p>
+
+                <!-- Stage Progress Bar -->
+                <div class="pt-1 max-w-md">
+                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                    <span class="text-slate-300">تقدم المرحلة:</span>
+                    <span class="text-white font-black">${completedInStage} / ${totalInStage} كورسات (${stagePercent}%)</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-navy-950/90 rounded-full overflow-hidden border border-white/15">
+                    <div class="h-full bg-gradient-to-l ${stage.progressGradient} transition-all duration-500" style="width: ${stagePercent}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Certificate Status & Preview/Download Card -->
+              <div class="lg:w-80 shrink-0 rounded-2xl bg-navy-950/85 border border-white/15 p-4 sm:p-5 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-slate-300">شهادة التخرج المعتمدة</span>
+                  ${unlocked
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                        <i data-lucide="unlock" class="w-3 h-3"></i> مفتوحة الآن!
+                      </span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                        <i data-lucide="lock" class="w-3 h-3 text-amber-400"></i> متبقي ${remainingCount} ${remainingCount === 1 ? 'كورس' : 'كورسات'}
+                      </span>`
+                  }
+                </div>
+
+                <div class="text-sm font-black text-gold-400">
+                  " ${stage.degreeTitle} "
+                </div>
+
+                <button
+                  onclick="openCertificateModal(${stage.id})"
+                  class="w-full py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                    unlocked
+                      ? 'bg-gradient-to-l from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-navy-950 shadow-lg gold-glow'
+                      : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
+                  }"
+                >
+                  <i data-lucide="${unlocked ? 'award' : 'eye'}" class="w-4 h-4"></i>
+                  <span>${unlocked ? 'معاينة وتحميل الشهادة PNG' : 'معاينة نموذج الشهادة'}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Courses Grid Inside This Stage -->
+            <div class="grid grid-cols-1 md:grid-cols-2 ${totalInStage === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} gap-5">
+              ${stageCourses.map(course => {
+                const isDone = completedCourses.includes(course.id);
+                return `
+                  <div onclick="openCourse(${course.id})" class="group rounded-2xl bg-navy-950/80 hover:bg-navy-900 border border-white/10 hover:border-gold-400/50 p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg cursor-pointer">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-3.5">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/10 text-gold-300">
+                          كورس #${course.id}
+                        </span>
+                        ${isDone
+                          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                              <i data-lucide="check-circle-2" class="w-3 h-3"></i> مكتمل
+                            </span>`
+                          : `<span class="text-[11px] font-semibold text-slate-400">${course.duration}</span>`
+                        }
+                      </div>
+
+                      <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${course.color} flex items-center justify-center text-white shadow-md mb-3.5 group-hover:scale-105 transition-transform">
+                        <i data-lucide="${course.icon}" class="w-5 h-5"></i>
+                      </div>
+
+                      <h4 class="text-base sm:text-lg font-black text-white group-hover:text-gold-400 transition-colors mb-2 leading-snug">
+                        ${course.title}
+                      </h4>
+                      <p class="text-slate-300 text-xs leading-relaxed line-clamp-2 mb-4">
+                        ${course.subtitle}
+                      </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                      <span class="text-[11px] text-slate-400 font-semibold">${course.categoryLabel}</span>
+                      <span class="inline-flex items-center gap-1 text-xs font-black text-gold-400 group-hover:translate-x-[-3px] transition-transform">
+                        <span>ابدأ الدرس</span>
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function updateProgressUI() {
+      const count = completedCourses.length;
+      const total = coursesData.length;
+      const percent = Math.round((count / total) * 100);
+
+      document.getElementById('headerProgressText').innerText = `${count} / ${total} مكتمل`;
+      document.getElementById('headerProgressBar').style.width = `${percent}%`;
+      document.getElementById('headerCurrentTitle').innerText = getHighestEarnedDegree();
+
+      const mobileText = document.getElementById('mobileProgressText');
+      const mobileBar = document.getElementById('mobileProgressBar');
+      if (mobileText && mobileBar) {
+        mobileText.innerText = `${count} / ${total} كورس (${percent}%)`;
+        mobileBar.style.width = `${percent}%`;
+      }
+    }
+
+    // 6. Open & Navigate Individual Course Lesson
+    function showHomeView() {
+      activeCourseId = null;
+      document.getElementById('courseDetailView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      renderStagesAndCourses();
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCourse(courseId) {
+      const course = coursesData.find(c => c.id === courseId);
+      if (!course) return;
+      const stage = stagesData.find(s => s.id === course.stageId);
+
+      activeCourseId = courseId;
+      document.getElementById('homeView').classList.add('hidden');
+      const detailView = document.getElementById('courseDetailView');
+      detailView.classList.remove('hidden');
+
+      // Populate Header Info
+      document.getElementById('lessonStageBadge').innerText = `${stage.stageNumberText}: ${stage.degreeTitle}`;
+      document.getElementById('lessonCategoryBadge').innerText = course.categoryLabel;
+      document.getElementById('lessonNumberTag').innerText = `الكورس رقم ${course.id} من ${coursesData.length}`;
+      document.getElementById('lessonDurationTag').innerText = `المدة: ${course.duration}`;
+      document.getElementById('lessonTitle').innerText = course.title;
+      document.getElementById('lessonSubtitle').innerText = course.subtitle;
+
+      updateLessonStatusBadge(course.id);
+
+      // Populate Structured Explanation
+      const expContainer = document.getElementById('lessonExplanationContainer');
+      expContainer.innerHTML = course.explanation.map(step => `
+        <div class="p-4 rounded-2xl bg-navy-950/75 border border-slate-800 hover:border-electric-500/40 transition-colors">
+          <h3 class="text-base sm:text-lg font-extrabold text-gold-400 mb-1.5">${step.heading}</h3>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${step.text}</p>
+        </div>
+      `).join('');
+
+      // Populate Diagram & Tip
+      document.getElementById('lessonDiagramContainer').innerHTML = course.diagramSvg;
+      document.getElementById('lessonProTip').innerText = course.proTip;
+
+      // Populate Live Code Editor, Challenge, Hint & Reset Banners
+      document.getElementById('lessonChallengeText').innerText = course.challenge;
+      document.getElementById('codeHintText').innerText = course.hint;
+      document.getElementById('codeHintBox').classList.add('hidden');
+      document.getElementById('solutionAppliedBox').classList.add('hidden');
+
+      document.getElementById('liveCodeTextarea').value = course.starterCode;
+      runLiveCode();
+
+      // Populate Comprehension Quiz
+      renderCourseQuiz(course);
+
+      // Update Prev/Next Buttons
+      document.getElementById('prevCourseBtn').disabled = (course.id === 1);
+      document.getElementById('nextCourseBtn').disabled = (course.id === coursesData.length);
+
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateLessonStatusBadge(courseId) {
+      const badge = document.getElementById('lessonStatusBadge');
+      if (completedCourses.includes(courseId)) {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        badge.innerText = 'مكتمل بنجاح ✓';
+      } else {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40';
+        badge.innerText = 'قيد التعلم';
+      }
+    }
+
+    function navigateCourse(direction) {
+      if (!activeCourseId) return;
+      const targetId = activeCourseId + direction;
+      if (targetId >= 1 && targetId <= coursesData.length) {
+        openCourse(targetId);
+      }
+    }
+
+    // 7. Live Code Runner, Hint, Show Solution & Reset
+    function runLiveCode() {
+      const code = document.getElementById('liveCodeTextarea').value;
+      const iframe = document.getElementById('livePreviewFrame');
+      iframe.srcdoc = code;
+    }
+
+    function toggleCodeHint() {
+      const hintBox = document.getElementById('codeHintBox');
+      hintBox.classList.toggle('hidden');
+      lucide.createIcons();
+    }
+
+    function hideCodeHint() {
+      document.getElementById('codeHintBox').classList.add('hidden');
+    }
+
+    function applySolutionCode() {
+      const course = coursesData.find(c => c.id === activeCourseId);
+      if (!course) return;
+      document.getElementById('liveCodeTextarea').value = course.solutionCode;
+      runLiveCode();
+      const solBox = document.getElementById('solutionAppliedBox');
+      solBox.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function resetLessonCode() {
+      const course = coursesData.find(c => c.id === activeCourseId);
+      if (!course) return;
+      document.getElementById('liveCodeTextarea').value = course.starterCode;
+      document.getElementById('solutionAppliedBox').classList.add('hidden');
+      runLiveCode();
+    }
+
+    // 8. End-of-Course Comprehension Quiz Logic
+    function renderCourseQuiz(course) {
+      document.getElementById('quizQuestionText').innerText = course.quiz.question;
+      const optionsContainer = document.getElementById('quizOptionsContainer');
+      const feedbackBox = document.getElementById('quizFeedbackBox');
+      feedbackBox.classList.add('hidden');
+
+      optionsContainer.innerHTML = course.quiz.options.map((opt, idx) => `
+        <button
+          onclick="checkQuizAnswer(${idx})"
+          id="quizOpt_${idx}"
+          class="quiz-option-btn text-right p-4 rounded-2xl bg-navy-900 hover:bg-navy-800 border-2 border-slate-700 hover:border-gold-400 text-slate-100 font-bold text-sm sm:text-base transition-all flex items-center gap-3 cursor-pointer"
+        >
+          <span class="w-8 h-8 rounded-xl bg-navy-950 border border-slate-600 flex items-center justify-center text-gold-400 font-black shrink-0">
+            ${['أ', 'ب', 'ج', 'د'][idx]}
+          </span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function checkQuizAnswer(selectedIndex) {
+      const course = coursesData.find(c => c.id === activeCourseId);
+      if (!course) return;
+
+      const feedbackBox = document.getElementById('quizFeedbackBox');
+      const isCorrect = selectedIndex === course.quiz.correctIndex;
+
+      document.querySelectorAll('.quiz-option-btn').forEach((btn, idx) => {
+        btn.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'border-rose-400', 'bg-rose-500/20');
+        if (idx === selectedIndex) {
+          if (isCorrect) {
+            btn.classList.add('border-emerald-400', 'bg-emerald-500/20');
+          } else {
+            btn.classList.add('border-rose-400', 'bg-rose-500/20');
+          }
+        }
+      });
+
+      feedbackBox.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-400/50', 'text-emerald-200', 'bg-rose-500/15', 'border-rose-400/50', 'text-rose-200');
+
+      if (isCorrect) {
+        let stageUnlockHtml = '';
+        if (!completedCourses.includes(course.id)) {
+          completedCourses.push(course.id);
+          localStorage.setItem(STORAGE_COMPLETED_KEY, JSON.stringify(completedCourses));
+          updateProgressUI();
+          updateLessonStatusBadge(course.id);
+        }
+
+        const stage = stagesData.find(s => s.id === course.stageId);
+        if (stage && isStageCompleted(stage)) {
+          stageUnlockHtml = `
+            <div class="mt-3 pt-3 border-t border-emerald-400/30 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-gold-300 font-black text-sm">🏆 تهانينا! لقد أتممت ${stage.stageNumberText} وحصلت على لقب "${stage.degreeTitle}"!</span>
+              <button onclick="openCertificateModal(${stage.id})" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow cursor-pointer">
+                افتح شهادتك الآن 🎓
+              </button>
+            </div>
+          `;
+        }
+
+        feedbackBox.classList.add('bg-emerald-500/15', 'border', 'border-emerald-400/50', 'text-emerald-200');
+        feedbackBox.innerHTML = `
+          <div class="flex items-center gap-2 text-emerald-300 text-base sm:text-lg font-black mb-1">
+            <span>🎉 إجابة صحيحة! أحسنت يا ${currentUser || 'بطل'}!</span>
+          </div>
+          <p>${course.quiz.explanation}</p>
+          ${stageUnlockHtml}
+        `;
+      } else {
+        feedbackBox.classList.add('bg-rose-500/15', 'border', 'border-rose-400/50', 'text-rose-200');
+        feedbackBox.innerHTML = `
+          <div class="flex items-center gap-2 text-rose-300 text-base font-black mb-1">
+            <span>❌ إجابة غير دقيقة.. حاول مرة أخرى!</span>
+          </div>
+          <p>راجع الشرح المنظم في الأعلى ثم اختر الإجابة الصحيحة لإتمام الكورس.</p>
+        `;
+      }
+    }
+
+    // ==================== 9. HIGH-RESOLUTION CERTIFICATE RENDERER & PNG DOWNLOAD ====================
+    function getArabicTodayDate() {
+      try {
+        return new Date().toLocaleDateString('ar-EG', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+      } catch (e) {
+        const d = new Date();
+        return `${d.getDate()} / ${d.getMonth() + 1} / ${d.getFullYear()}`;
+      }
+    }
+
+    function openCertificateModal(stageId) {
+      const stage = stagesData.find(s => s.id === stageId);
+      if (!stage) return;
+
+      activeCertificateStageId = stageId;
+      const unlocked = isStageCompleted(stage);
+      const modal = document.getElementById('certificateModal');
+      const noticeBox = document.getElementById('certPreviewNotice');
+      const noticeText = document.getElementById('certPreviewNoticeText');
+      const downloadBtn = document.getElementById('downloadPngBtn');
+
+      document.getElementById('certModalHeading').innerText = `شهادة ${stage.stageNumberText} — ${stage.degreeTitle}`;
+      document.getElementById('certModalSubheading').innerText = `تصميم فاخر باللون ${stage.themeName} | باسم: ${currentUser || 'طالب الأكاديمية'}`;
+
+      if (!unlocked) {
+        const remaining = stage.courseIds.filter(id => !completedCourses.includes(id)).length;
+        noticeBox.classList.remove('hidden');
+        noticeText.innerText = `ملاحظة: هذه معاينة لشهادتك القادمة! يتبقى لك إتمام ${remaining} ${remaining === 1 ? 'كورس' : 'كورسات'} في ${stage.stageNumberText} لفتح الشهادة رسمياً (ويمكنك تجربتها وتحميلها للمعاينة الآن).`;
+        downloadBtn.innerHTML = `<i data-lucide="download" class="w-4 h-4 stroke-[2.5]"></i><span>تحميل معاينة الشهادة PNG</span>`;
+      } else {
+        noticeBox.classList.add('hidden');
+        downloadBtn.innerHTML = `<i data-lucide="download" class="w-4 h-4 stroke-[2.5]"></i><span>تحميل الشهادة الرسمية PNG</span>`;
+      }
+
+      modal.classList.remove('hidden');
+      drawCertificateOnCanvas(stage, unlocked);
+      lucide.createIcons();
+    }
+
+    function closeCertificateModal() {
+      document.getElementById('certificateModal').classList.add('hidden');
+    }
+
+    function drawCertificateOnCanvas(stage, isUnlocked) {
+      const canvas = document.getElementById('certificateCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;   // 1400
+      const H = canvas.height;  // 990
+      const p = stage.certPalette;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Rich Radial & Linear Background
+      const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, W * 0.72);
+      bgGrad.addColorStop(0, p.bgMid);
+      bgGrad.addColorStop(1, p.bgDark);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Geometric Grid / Guilloche Pattern
+      ctx.save();
+      ctx.strokeStyle = p.primaryAccent;
+      ctx.globalAlpha = 0.05;
+      ctx.lineWidth = 1;
+      for (let i = -H; i < W + H; i += 36) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + H, H);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(i, H);
+        ctx.lineTo(i + H, 0);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 2. Luxury Double Ornamental Borders
+      // Outer Thick Frame
+      ctx.save();
+      ctx.strokeStyle = p.borderOuter;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(32, 32, W - 64, H - 64);
+
+      // Inner Fine Frame
+      ctx.strokeStyle = p.borderInner;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(52, 52, W - 104, H - 104);
+
+      // Decorative Corner Ornaments
+      const corners = [
+        [52, 52],
+        [W - 52, 52],
+        [52, H - 52],
+        [W - 52, H - 52]
+      ];
+      ctx.fillStyle = p.primaryAccent;
+      corners.forEach(([cx, cy]) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.strokeStyle = p.bgDark;
+        ctx.lineWidth = 3;
+        ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // 3. Top Academy Emblem & Crown Icon
+      ctx.save();
+      const centerX = W / 2;
+      // Crown Badge Circle
+      ctx.beginPath();
+      ctx.arc(centerX, 130, 44, 0, Math.PI * 2);
+      ctx.fillStyle = p.badgeBg;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = p.primaryAccent;
+      ctx.stroke();
+
+      // Draw Crown Vector inside circle
+      ctx.fillStyle = p.primaryAccent;
+      ctx.beginPath();
+      ctx.moveTo(centerX - 22, 142);
+      ctx.lineTo(centerX - 26, 118);
+      ctx.lineTo(centerX - 11, 130);
+      ctx.lineTo(centerX, 112);
+      ctx.lineTo(centerX + 11, 130);
+      ctx.lineTo(centerX + 26, 118);
+      ctx.lineTo(centerX + 22, 142);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // 4. Academy Name & Subtitle
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 32px Cairo, Tahoma, sans-serif';
+      ctx.fillText('أكاديمية تعلم البرمجة بسهولة مع مصري', centerX, 214);
+
+      ctx.fillStyle = p.subtitleColor;
+      ctx.font = '700 18px "Fira Code", monospace';
+      ctx.fillText('MASRY CODE ACADEMY • OFFICIAL GRADUATION CERTIFICATE', centerX, 246);
+
+      // Divider Line
+      const lineGrad = ctx.createLinearGradient(centerX - 300, 0, centerX + 300, 0);
+      lineGrad.addColorStop(0, 'transparent');
+      lineGrad.addColorStop(0.5, p.primaryAccent);
+      lineGrad.addColorStop(1, 'transparent');
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(centerX - 320, 268);
+      ctx.lineTo(centerX + 320, 268);
+      ctx.stroke();
+
+      // 5. Main Certificate Heading
+      ctx.fillStyle = p.titleColor;
+      ctx.font = '900 54px Cairo, Tahoma, sans-serif';
+      ctx.fillText('شهادة إتمام وتفوق برمجي', centerX, 340);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '600 25px Cairo, Tahoma, sans-serif';
+      ctx.fillText('تشهد إدارة الأكاديمية بأن الطالب / المبرمج:', centerX, 396);
+
+      // 6. Registered Student Name (Highlighted)
+      const displayName = (currentUser && currentUser.trim()) ? currentUser.trim() : 'طالب أكاديمية مصري';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 58px Cairo, Tahoma, sans-serif';
+      ctx.fillText(displayName, centerX, 474);
+
+      // Underline beneath Student Name
+      ctx.strokeStyle = p.primaryAccent;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(centerX - 260, 494);
+      ctx.lineTo(centerX + 260, 494);
+      ctx.stroke();
+
+      // 7. Stage Completion & Earned Degree Title
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 24px Cairo, Tahoma, sans-serif';
+      ctx.fillText(`قد أتم بنجاح جميع متطلبات والاختبارات العملية لـ (${stage.stageNumberText} - ${stage.title})`, centerX, 552);
+
+      ctx.fillStyle = p.subtitleColor;
+      ctx.font = '700 24px Cairo, Tahoma, sans-serif';
+      ctx.fillText('وبناءً عليه يُمنح اللقب الأكاديمي المعتمد:', centerX, 598);
+
+      // Degree Pill Box
+      const pillW = 640;
+      const pillH = 74;
+      const pillX = centerX - pillW / 2;
+      const pillY = 620;
+
+      ctx.fillStyle = p.badgeBg;
+      ctx.strokeStyle = p.primaryAccent;
+      ctx.lineWidth = 3;
+      roundRect(ctx, pillX, pillY, pillW, pillH, 20);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = p.titleColor;
+      ctx.font = '900 36px Cairo, Tahoma, sans-serif';
+      ctx.fillText(`« ${stage.degreeTitle} »`, centerX, 668);
+
+      // 8. Footer Section: Date (Right), Official Circular Seal (Center), Signature (Left)
+      const footerY = 815;
+
+      // Right Side: Issue Date
+      ctx.textAlign = 'center';
+      ctx.fillStyle = p.subtitleColor;
+      ctx.font = '700 20px Cairo, Tahoma, sans-serif';
+      ctx.fillText('تاريخ الإصدار والاعتماد', W - 270, footerY - 12);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 23px Cairo, Tahoma, sans-serif';
+      ctx.fillText(getArabicTodayDate(), W - 270, footerY + 26);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(W - 390, footerY + 42);
+      ctx.lineTo(W - 150, footerY + 42);
+      ctx.stroke();
+
+      // Center: Official Circular Academy Seal
+      drawOfficialSeal(ctx, centerX, footerY + 12, p);
+
+      // Left Side: Founder Signature (Ziad Masry)
+      ctx.fillStyle = p.subtitleColor;
+      ctx.font = '700 20px Cairo, Tahoma, sans-serif';
+      ctx.fillText('توقيع مؤسس الأكاديمية', 270, footerY - 12);
+
+      // Stylized Calligraphic Signature
+      ctx.fillStyle = p.titleColor;
+      ctx.font = 'italic 700 34px Amiri, Cairo, serif';
+      ctx.fillText('زياد مصري  |  Ziad Masry', 270, footerY + 26);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(140, footerY + 42);
+      ctx.lineTo(400, footerY + 42);
+      ctx.stroke();
+
+      // Subtle Sample Watermark ONLY if stage is not yet completed
+      if (!isUnlocked) {
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(-0.22);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.font = '900 72px Cairo, Tahoma, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('نموذج معاينة — أكمل المرحلة للاعتماد', 0, 0);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function drawOfficialSeal(ctx, cx, cy, p) {
+      ctx.save();
+      // Outer Ring
+      ctx.beginPath();
+      ctx.arc(cx, cy, 66, 0, Math.PI * 2);
+      ctx.fillStyle = p.sealFill;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = p.sealStroke;
+      ctx.stroke();
+
+      // Dashed Inner Ring
+      ctx.beginPath();
+      ctx.setLineDash([6, 4]);
+      ctx.arc(cx, cy, 55, 0, Math.PI * 2);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = p.secondaryAccent;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Seal Text
+      ctx.fillStyle = p.titleColor;
+      ctx.textAlign = 'center';
+      ctx.font = '900 14px Cairo, sans-serif';
+      ctx.fillText('ختم الأكاديمية الرسمي', cx, cy - 16);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 17px "Fira Code", monospace';
+      ctx.fillText('MASRY </>', cx, cy + 7);
+
+      ctx.fillStyle = p.subtitleColor;
+      ctx.font = '700 12px Cairo, sans-serif';
+      ctx.fillText('معتمد • 2026', cx, cy + 28);
+      ctx.restore();
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function downloadCertificatePNG() {
+      const canvas = document.getElementById('certificateCanvas');
+      const stage = stagesData.find(s => s.id === activeCertificateStageId) || stagesData[0];
+      const safeName = (currentUser || 'Student').replace(/\s+/g, '_');
+      const fileName = `شهادة_${stage.degreeTitle.replace(/\s+/g, '_')}_${safeName}.png`;
+
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = canvas.toDataURL('image/png', 1.0);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function printCertificate() {
+      window.print();
+    }
+  </script>
+</body>
+</html>
